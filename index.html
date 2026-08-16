@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06100f">
+  <title>نَفْـس : 404 — أكثر من مجرد كتاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#06100f; --ink-2:#091916; --panel:rgba(10,29,26,.78); --line:rgba(142,255,220,.18); --green:#68e4be; --green-deep:#1c9b7a; --soft:#b8cbc4; --white:#f1fff9; --muted:#819b92; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-height:100vh; background:var(--ink); color:var(--white); font-family:"IBM Plex Sans Arabic",sans-serif; overflow-x:hidden; }
+    button,input,textarea,label { font:inherit; }
+    button { cursor:pointer; }
+    a { color:inherit; }
+    .ambient,.grid { position:fixed; inset:0; pointer-events:none; z-index:-2; }
+    .grid { background-image:linear-gradient(rgba(104,228,190,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(104,228,190,.035) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(to bottom,black,transparent 92%); }
+    .ambient { z-index:-1; background:radial-gradient(circle at 12% 12%,rgba(64,155,128,.16),transparent 27rem),radial-gradient(circle at 88% 76%,rgba(50,129,108,.12),transparent 25rem); }
+
+    /* شاشة العبور */
+    .intro { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:28px; overflow:hidden; background:#030a08; transition:opacity .7s ease,visibility .7s ease; }
+    .intro::before,.intro::after { content:""; position:absolute; inset:-22%; background:repeating-linear-gradient(116deg,transparent 0 24px,rgba(123,235,200,.09) 25px 26px,transparent 27px 70px); animation:flow 11s linear infinite; transform:skewY(-8deg); }
+    .intro::after { opacity:.45; animation-duration:17s; animation-direction:reverse; transform:skewY(10deg) scale(1.25); }
+    @keyframes flow { to { background-position:550px 0; } }
+    .intro.gone { opacity:0; visibility:hidden; }
+    .intro-content { position:relative; z-index:1; max-width:700px; text-align:center; padding:32px 16px; }
+    .intro-mark { display:block; margin-bottom:22px; color:#d9fff1; font-weight:700; font-size:clamp(42px,8vw,78px); letter-spacing:-3px; animation:rise .8s ease both; }
+    .intro p { margin:0 auto 34px; max-width:520px; color:#c1d7cf; font-size:clamp(16px,2.5vw,21px); line-height:2; animation:rise .8s ease both .12s; }
+    .decode { border:1px solid rgba(181,255,229,.75); border-radius:999px; color:#062018; background:#dffff3; padding:14px 34px; font-weight:700; font-size:17px; min-width:180px; transition:.25s; animation:rise .8s ease both .24s; }
+    .decode:hover { transform:translateY(-3px); background:#fff; box-shadow:0 14px 36px rgba(106,228,190,.22); }
+    .decode-hint{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;color:#b8ded0;font-size:12px;animation:rise .8s ease both .38s}.decode-hint span{display:inline-block;color:var(--green);font-size:18px;line-height:1;animation:point-to-decode 1s ease-in-out infinite}@keyframes point-to-decode{50%{transform:translateY(-6px)}}
+    .intro-orbit { width:180px; height:180px; position:absolute; border:1px solid rgba(136,242,206,.14); border-radius:50%; left:7%; bottom:12%; animation:spin 16s linear infinite; }
+    .intro-orbit::before,.intro-orbit::after { content:""; position:absolute; width:8px; height:8px; border-radius:50%; background:var(--green); }
+    .intro-orbit::before { top:-4px; left:50%; }.intro-orbit::after { bottom:20px; right:5px; opacity:.55; }
+    @keyframes spin { to{transform:rotate(360deg)} } @keyframes rise { from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none} }
+
+    .site { opacity:0; transform:translateY(15px); transition:opacity .65s ease .12s,transform .65s ease .12s; }.site.ready{opacity:1;transform:none}
+    header { min-height:78px; position:sticky; top:0; z-index:20; display:flex; align-items:center; border-bottom:1px solid rgba(104,228,190,.12); background:rgba(4,15,12,.82); backdrop-filter:blur(18px); }
+    .nav { width:min(1180px,calc(100% - 40px)); margin:auto; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .brand { color:var(--white); font-weight:700; text-decoration:none; font-size:25px; white-space:nowrap; letter-spacing:-1px; }.brand b{color:var(--green);font-size:20px;margin-inline-start:3px}
+    nav { display:flex; align-items:center; justify-content:flex-end; gap:2px; flex-wrap:wrap; }.nav-link{border:0;background:transparent;color:var(--soft);padding:9px 11px;font-size:14px;transition:.2s}.nav-link:hover,.nav-link.active{color:var(--green)}
+    main,footer { width:min(1180px,calc(100% - 40px)); margin:auto; }.view{display:none;min-height:calc(100vh - 154px);padding:58px 0 78px;animation:fade .38s ease}.view.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .hero { min-height:calc(100vh - 136px); display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:42px; }.hero h1{margin:0 0 20px;font-size:clamp(47px,6.5vw,86px);line-height:1.12;letter-spacing:-2px}.hero h1 span{display:block}.hero h1 .hero-subtitle{font-size:clamp(35px,4.7vw,62px);margin-top:5px;letter-spacing:-1px}.hero h1 em{color:var(--green);font-style:normal}.hero p{max-width:640px;margin:0;color:var(--soft);font-size:18px;line-height:2.05}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.button,.cta,.ghost,.submit{border-radius:999px;padding:13px 22px;border:1px solid var(--green);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-width:158px;transition:.22s}.cta,.submit{background:var(--green);color:#062018}.cta:hover,.submit:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(104,228,190,.18)}.ghost{color:var(--green);background:rgba(104,228,190,.035)}.ghost:hover{background:rgba(104,228,190,.13)}
+    .book-stage{min-height:490px;display:grid;place-items:center;position:relative;perspective:1000px}.book-stage::before{content:"";position:absolute;width:365px;height:365px;border-radius:50%;background:radial-gradient(circle,rgba(104,228,190,.22),transparent 66%);filter:blur(10px)}.book-stage img{position:relative;z-index:2;max-height:520px;max-width:100%;object-fit:contain;filter:drop-shadow(-22px 30px 20px rgba(0,0,0,.65));animation:bookfloat 4s ease-in-out infinite}.tilt-art{will-change:transform;transform-style:preserve-3d;transition:transform .2s ease}.book-stage.has-image .book-fallback,.library-cover.has-image .book-fallback,.award-art.has-image .trophy-placeholder,.visual-card.has-image .community-placeholder{display:none}.book-fallback{position:absolute;z-index:1;width:220px;aspect-ratio: .64;background:linear-gradient(145deg,#142d27,#07110f);border:1px solid rgba(140,255,219,.44);box-shadow:-18px 23px 27px rgba(0,0,0,.45);padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:var(--green)}.book-fallback small{color:var(--soft)}.book-fallback b{font-size:46px;line-height:1}.book-fallback span{font-size:26px}@keyframes bookfloat{50%{transform:translateY(-13px) rotate(1deg)}}
+    .section-title{text-align:center;max-width:650px;margin:0 auto 34px}.section-title h2{margin:0 0 8px;font-size:clamp(30px,4.4vw,52px);line-height:1.35}.section-title p{margin:0;color:var(--soft);font-size:17px;line-height:1.9}.features{padding:44px 0 8px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:27px 24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(18,47,40,.78),rgba(7,20,17,.67));transition:.25s}.feature:hover{transform:translateY(-6px);border-color:rgba(151,255,222,.52)}.feature-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(104,228,190,.12);color:var(--green);font-size:25px;margin-bottom:17px}.feature h3{margin:0 0 8px;font-size:20px}.feature p{margin:0;color:var(--soft);line-height:1.9;font-size:15px}
+    .page-head{max-width:760px;margin:0 auto 42px;text-align:center}.page-head h2{margin:0;font-size:clamp(34px,5vw,58px);line-height:1.3}.page-head p{color:var(--soft);line-height:1.9;font-size:17px}.library{max-width:940px;margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center;padding:30px;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:0 24px 60px rgba(0,0,0,.25)}.library-cover{position:relative;min-height:420px;display:grid;place-items:center}.library .cover{position:relative;z-index:2;max-height:510px;max-width:100%;object-fit:contain;filter:drop-shadow(-18px 25px 18px rgba(0,0,0,.6))}.product-copy h3{font-size:42px;margin:0 0 16px}.product-copy p{color:var(--soft);font-size:17px;line-height:2}.price{margin:22px 0;color:var(--green);font-size:30px;font-weight:700}
+    .award-hero{min-height:500px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;max-width:1000px;margin:auto}.award-hero h1{font-size:clamp(39px,5.7vw,70px);line-height:1.25;margin:0 0 15px}.award-hero p{color:var(--soft);line-height:2;font-size:17px}.award-art{min-height:380px;display:grid;place-items:center;position:relative;perspective:1000px}.award-art img{max-width:100%;max-height:390px;object-fit:contain;position:relative;z-index:2;animation:trophyfloat 4.5s ease-in-out infinite}.trophy-placeholder{width:230px;height:290px;border-radius:46% 46% 34% 34%;display:grid;place-items:center;font-size:115px;color:#d6fff0;background:radial-gradient(circle at 50% 35%,rgba(194,255,232,.38),rgba(104,228,190,.12) 45%,transparent 70%);border:1px solid rgba(151,255,222,.24);box-shadow:0 0 60px rgba(104,228,190,.14)}.award-art::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(104,228,190,.18),transparent 66%)}@keyframes trophyfloat{50%{transform:translateY(-12px) rotate(2deg)}}.award-tagline{color:#d9f5ec!important;font-size:14px!important;direction:ltr;text-align:right}.path-area{margin-top:70px;padding-top:25px;border-top:1px solid var(--line)}.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.path{padding:23px;border:1px solid var(--line);border-radius:20px;background:rgba(10,28,24,.7)}.path-number{color:var(--green);font-size:16px;direction:ltr;display:block}.path h3{margin:10px 0 4px;font-size:22px}.path h3 small{display:block;color:var(--soft);font-size:14px;font-weight:400;margin-top:3px}.path p{color:var(--soft);font-size:14px;line-height:1.8;margin:12px 0 0}.application{max-width:720px;margin:68px auto 0;padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}.application h3{font-size:28px;margin:0 0 6px}.application>p{margin:0 0 22px;color:var(--soft)}
+    .community-layout{display:grid;grid-template-columns:1fr .9fr;gap:34px;align-items:start}.form-card,.visual-card{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:30px}.form-card h3{margin:0 0 10px;font-size:25px}.form-card>p{color:var(--soft);line-height:1.9;margin-bottom:25px}.field{display:block;margin:15px 0;color:#d5e5de;font-size:14px}input,textarea{width:100%;display:block;margin-top:7px;border:1px solid rgba(134,255,219,.2);border-radius:13px;background:#071512;color:#fff;outline:0;padding:12px 13px;transition:.2s}input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(104,228,190,.1)}textarea{resize:vertical}input[type=file]{color:var(--soft);padding:9px}input[type=file]::file-selector-button{border:0;border-radius:999px;margin-left:12px;padding:7px 10px;color:#03120c;background:var(--green);font-family:inherit;cursor:pointer}.hint{display:block;margin-top:5px;color:var(--muted);font-size:12px}.form-message{min-height:25px;margin:13px 0 0;color:var(--green);font-size:14px}.visual-card{min-height:425px;display:grid;place-items:center;position:relative;overflow:hidden}.visual-card img{max-height:620px;max-width:100%;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(-14px 20px 17px rgba(0,0,0,.5))}.community-placeholder{color:var(--green);font-size:58px;text-align:center}.community-placeholder span{display:block;color:var(--soft);font-size:16px;margin-top:12px}
+    .contacts{max-width:800px;margin:auto;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.contact-link{min-width:240px;display:flex;align-items:center;gap:12px;padding:18px 20px;text-decoration:none;border:1px solid var(--line);border-radius:999px;background:var(--panel);transition:.2s}.contact-link:hover{border-color:var(--green);transform:translateY(-3px)}.contact-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(104,228,190,.12);color:var(--green);font-size:21px;flex:none}.contact-icon svg{width:22px;height:22px;fill:currentColor}.contact-link div{display:flex;flex-direction:column;align-items:flex-start}.contact-link small{color:var(--muted)}.contact-link span{color:var(--white);direction:ltr;font-size:14px}
+    .serial-tip{margin:0 0 18px;padding:12px 14px;border:1px dashed rgba(104,228,190,.34);border-radius:15px;color:#c8e5db;font-size:13px;line-height:1.8;text-align:right}.serial-tip strong{color:var(--green)}
+    .signature-choice{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 13px}.signature-choice button{border:1px solid rgba(134,255,219,.24);border-radius:999px;background:#071512;color:var(--soft);padding:8px 13px;font-size:13px}.signature-choice button.active{border-color:var(--green);background:rgba(104,228,190,.12);color:var(--green)}.signature-panel[hidden]{display:none}.signature-canvas{display:block;width:100%;height:190px;background:#fff;border-radius:13px;touch-action:none;cursor:crosshair}.signature-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}.signature-actions .ghost{min-width:auto;padding:8px 14px;font-size:13px}.signature-status{color:var(--muted);font-size:12px}
+    footer{border-top:1px solid rgba(104,228,190,.12);padding:22px 0 28px;display:flex;justify-content:center;color:var(--muted);font-size:13px}
+    @media(max-width:850px){.nav{width:calc(100% - 28px);align-items:flex-start;padding:13px 0}.brand{font-size:21px}nav{gap:0}.nav-link{padding:5px 7px;font-size:13px}main,footer{width:calc(100% - 28px)}.hero,.award-hero,.library,.community-layout{grid-template-columns:1fr}.hero{text-align:center;gap:5px}.hero-actions{justify-content:center}.book-stage{min-height:320px;grid-row:1}.book-stage img{max-height:360px}.book-fallback{width:170px}.feature-grid,.paths{grid-template-columns:1fr 1fr}.award-hero{text-align:center}.award-tagline{text-align:center}.award-art{min-height:260px}.application{margin-top:46px}.library{padding:20px;gap:18px}.library .cover{max-height:360px}.product-copy h3{font-size:33px}.community-layout{gap:20px}}
+    @media(max-width:520px){.intro-orbit{left:-55px}.intro-content{padding:15px 4px}.hero h1{font-size:47px}.feature-grid,.paths{grid-template-columns:1fr}.feature{padding:22px}.form-card,.application,.login-card{padding:24px 18px}.contact-link{width:100%;min-width:0}.section-title h2{font-size:32px}}
+  </style>
+</head>
+<body>
+  <div class="grid"></div><div class="ambient"></div>
+
+  <section class="intro" id="intro" aria-label="شاشة الدخول">
+    <div class="intro-orbit" aria-hidden="true"></div>
+    <div class="intro-content">
+      <span class="intro-mark">نَفْـس : 404</span>
+      <p>أهلاً بك في العطل الأكبر في حياتك.. النظام لا يستجيب.</p>
+      <button class="decode" id="decode" type="button">فك الشفرة</button>
+      <div class="decode-hint" aria-hidden="true"><small>اضغط هنا</small><span>↑</span></div>
+    </div>
+  </section>
+
+  <div class="site" id="site">
+    <header>
+      <div class="nav">
+        <a class="brand" href="#home" data-view="home" aria-label="نَفْـس : 404 — الصفحة الرئيسية"><b>نَفْـس</b><span> : 404</span></a>
+        <nav aria-label="التنقل الرئيسي">
+          <button class="nav-link active" type="button" data-view="home">الرئيسية</button>
+          <button class="nav-link" type="button" data-view="library">المكتبة</button>
+          <button class="nav-link" type="button" data-view="community">مجتمع 404</button>
+          <button class="nav-link" type="button" data-view="award">جــائزة M.A.G.T 🏆</button>
+          <button class="nav-link" type="button" data-view="about">عن نَفْـس : 404 ؟</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active" id="home">
+        <div class="hero">
+          <div>
+            <h1><span><em>نَفْـس</em> : 404</span><span class="hero-subtitle">أكــثر من مجرد كـتاب</span></h1>
+            <p>رحــلتك لـفك شفــرات نفسك .. لا تعتمد على القراءة ..، بـــل على المـواجهة ... من مرحلة المرايــــــا وحتى القيـــادة ..، تجاوز ١٥ مـنطقـة مـظلمـة واهـــــــ𖦏ـــــدم أصــنامك النفسية لتستـــرد نسخـتـك الأصـليــة ..</p>
+            <div class="hero-actions">
+              <button class="cta" type="button" data-view="library">اكتشف الكتاب</button>
+              <button class="ghost" type="button" data-view="community">انضم إلى مجتمع 404</button>
+              <button class="ghost" type="button" data-view="award">جــائزة M.A.G.T 🏆</button>
+            </div>
+          </div>
+          <div class="book-stage interactive-stage">
+            <div class="book-fallback" aria-hidden="true"><small>أكثر من مجرد كتاب</small><b>نَفْـس</b><span>: 404</span></div>
+            <img class="tilt-art" src="assets/book-cover.png" alt="غلاف كتاب نَفْـس : 404" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+          </div>
+        </div>
+
+        <section class="features" aria-labelledby="features-title">
+          <div class="section-title"><h2 id="features-title">مميّزات التجربة</h2><p>اكتشف ما يميّز نَفْـس : 404 عن غيره</p></div>
+          <div class="feature-grid">
+            <article class="feature"><div class="feature-icon" aria-hidden="true">🕮</div><h3>تجربة قراءة حيّة</h3><p>تخطَّ حدود الورق التقليدي؛ كتاب يتفاعل مع لمساتك وقراراتك عبر التطبيق الشريك، لتتحول كل صفحة إلى رحلة تخصك وحدك.</p></article>
+            <article class="feature"><div class="feature-icon" aria-hidden="true">👁</div><h3>تجسيد بصري للمفاهيم</h3><p>استكشف الأكواد البرمجية والمفاهيم النفسية المعقدة عبر مجسمات تفاعلية تمنحك رؤية بصرية أعمق.</p></article>
+            <article class="feature"><div class="feature-icon" aria-hidden="true">🌏︎</div><h3>مجتمع السيادة النفسية</h3><p>تواصل مع عقول تشبهك من المطورين والمفكرين، وشارك أفكارك وتجاربك داخل مجتمع يسعى لتحديث نظامه النفسي.</p></article>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="library">
+        <div class="page-head"><h2>نسختك من <span style="color:var(--green)">نَفْـس : 404</span></h2><p>كتاب يأخذك من شاشة الانتظار إلى قرار إعادة التشغيل.</p></div>
+        <div class="library">
+          <div class="library-cover"><div class="book-fallback" style="position:relative;margin:auto" aria-hidden="true"><small>أكثر من مجرد كتاب</small><b>نَفْـس</b><span>: 404</span></div><img class="cover" src="assets/book-cover.png" alt="غلاف كتاب نَفْـس : 404" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'"></div>
+          <div class="product-copy"><h3>نَفْـس : 404</h3><p>رحلة بصرية ونفسية لفك الشفرة وراء الضوضاء، ومواجهة «العطل الأكبر» في حياتك بلغة تقترب منك.</p><div class="price">250 ج.م</div><a class="cta" href="#" onclick="return false;">احصل على نسختك الآن</a></div>
+        </div>
+      </section>
+
+      <section class="view" id="award">
+        <div class="award-hero">
+          <div><h1>بـــوابـة جـائـزة M.A.G.T<br><span style="color:var(--green)">لـلـسـيــادة الـنـفـسـيـة</span></h1><p class="award-tagline">Restart Your System .. Recover Your Original Version</p><p>مساحة تقدّر الأفكار التي تحوّل الوعي إلى أثر حقيقي، وتمنحك مسارًا لتقديم مشروعك وتجربتك.</p><a class="cta" href="#award-paths">استكشف المسارات</a></div>
+          <div class="award-art interactive-stage"><div class="trophy-placeholder" aria-label="مكان صورة الجائزة">🏆</div><img class="tilt-art" src="assets/magt-award.png" alt="جائزة M.A.G.T" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'"></div>
+        </div>
+        <div class="path-area" id="award-paths">
+          <div class="section-title"><h2>خارطة المسارات الستة</h2><p>اختر المسار الذي يعبّر عن فكرتك وأثرك.</p></div>
+          <div class="paths">
+            <article class="path"><span class="path-number">01 | M.A.G.T Academic</span><h3>العلماء<small>الفئة: الباحثين والدكاترة</small></h3><p>تقديم بحث علمي تطبيقي يضع حلولاً برمجية ونفسية لقضايا المجتمع.</p></article>
+            <article class="path"><span class="path-number">02 | M.A.G.T Startups</span><h3>المبتكرين<small>الفئة: رواد الأعمال والمبرمجين</small></h3><p>تقديم فكرة أو Mockup لتطبيق يحسن الحالة النفسية.</p></article>
+            <article class="path"><span class="path-number">03 | M.A.G.T Junior</span><h3>جونيور<small>الفئة: طلاب المدارس والجامعات</small></h3><p>إطلاق مبادرة أو فيديو توعوي.</p></article>
+            <article class="path"><span class="path-number">04 | M.A.G.T Sport</span><h3>الأبطال<small>الفئة: اللاعبين والمدربين والأندية</small></h3><p>تصميم روتين نفسي قبل المنافسات.</p></article>
+            <article class="path"><span class="path-number">05 | M.A.G.T Art</span><h3>المبدعين<small>الفئة: الرسامين والمصورين وصناع الأفلام</small></h3><p>تجسيد أحد أكواد الكتاب في عمل فني.</p></article>
+            <article class="path"><span class="path-number">06 | M.A.G.T Experience</span><h3>الحكاية<small>الفئة: جميع القراء</small></h3><p>توثيق قصة استرداد السيادة النفسية.</p></article>
+          </div>
+        </div>
+        <form class="application" id="award-form">
+          <h3>التقديم في المسابقة</h3><p>أدخل الرقم التسلسلي لنسختك ثم أرسل بياناتك وملف مشاركتك، وسنتواصل معك عند مراجعتها.</p>
+          <div class="serial-tip"><strong>الرقم التسلسلي موجود على ظهر الكتاب في النسخة المطبوعة.</strong> يجب أن يتكون من 10 أرقام، ويمكن استخدامه مرة واحدة للتقديم في الجائزة.</div>
+          <label class="field">الرقم التسلسلي<input name="serial" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 أرقام"></label>
+          <label class="field">الاسم<input name="name" required placeholder="اكتب اسمك الكامل"></label>
+          <label class="field">رقم الهاتف أو البريد الإلكتروني<input name="contact" required placeholder="وسيلة للتواصل"></label>
+          <label class="field">ملف المشاركة<input name="entry" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><span class="hint">صورة أو PDF فقط، بحد أقصى 10 ميجابايت.</span></label>
+          <label class="field">وصف المشاركة <span id="count">0/50</span><textarea name="description" id="description" maxlength="50" rows="3" required placeholder="وصف مختصر لا يتجاوز 50 حرفًا"></textarea></label>
+          <button class="submit" type="submit">إرسال الطلب</button><p class="form-message" id="award-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="view" id="community">
+        <div class="page-head"><h2>كن جزءًا من <span style="color:var(--green)">الطبعة القادمة</span></h2><p>سيتم اختيار 24 قارئًا من الحاصلين على الكتاب لتظهر صورهم وتوقيعاتهم على الغلاف الخلفي.</p></div>
+        <div class="community-layout"><div class="form-card"><h3>شارك في السحب</h3><p>أدخل الرقم التسلسلي لنسختك، ثم ارفع صورتك الشخصية وتوقيعك ليُراجع طلبك.</p><form id="community-form"><div class="serial-tip"><strong>الرقم التسلسلي موجود على ظهر الكتاب في النسخة المطبوعة.</strong> يجب أن يتكون من 10 أرقام، ويمكن استخدامه مرة واحدة للمشاركة في مجتمع 404.</div><label class="field">الرقم التسلسلي<input name="serial" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 أرقام"></label><label class="field">الاسم الكامل<input name="name" required placeholder="اكتب اسمك"></label><label class="field">رقم الهاتف أو البريد الإلكتروني<input name="contact" required placeholder="وسيلة للتواصل"></label><label class="field">صورة شخصية 6 × 4<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required><span class="hint">صورة JPG أو PNG أو WEBP، بحد أقصى 5 ميجابايت.</span></label><label class="field">توقيعك</label><div class="signature-choice" role="tablist" aria-label="طريقة إضافة التوقيع"><button class="active" type="button" data-signature-mode="draw">ارسم التوقيع</button><button type="button" data-signature-mode="upload">ارفع صورة التوقيع</button></div><div class="signature-panel" id="signature-draw-panel"><canvas class="signature-canvas" id="signature-canvas" aria-label="مساحة رسم التوقيع"></canvas><div class="signature-actions"><button class="ghost" type="button" id="clear-signature">مسح التوقيع</button><span class="signature-status" id="signature-status">ارسم توقيعك بالماوس أو الإصبع.</span></div></div><div class="signature-panel" id="signature-upload-panel" hidden><label class="field">صورة التوقيع<input name="signature" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">الحد الأقصى لصورة التوقيع: 2 ميجابايت.</span></label></div><button class="submit" type="submit">إرسال المشاركة</button><p class="form-message" id="community-message" aria-live="polite"></p></form></div><div class="visual-card"><div class="community-placeholder">404<span>مشاركة مجتمع 404</span></div><img src="assets/back-cover-community.webp" alt="الغلاف الخلفي لكتاب نَفْـس : 404" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'"></div></div>
+      </section>
+
+      <section class="view" id="about">
+        <div class="page-head"><h2>عن <span style="color:var(--green)">نَفْـس : 404 ؟</span></h2><p>مساحة للتواصل ومتابعة كل جديد عن التجربة.</p></div>
+        <div class="contacts">
+          <a class="contact-link" href="mailto:nafs404.com@gmail.com"><span class="contact-icon" aria-hidden="true">✉</span><div><small>البريد الإلكتروني</small><span>nafs404.com@gmail.com</span></div></a>
+          <a class="contact-link" href="https://www.facebook.com/share/1J4gn52bg1/" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">f</span><div><small>فيسبوك</small><span style="direction:rtl">نَفْـس : 404</span></div></a>
+          <a class="contact-link" href="https://www.instagram.com/nafs_404?igsh=MXJ4OTMwdzMxb2x1dQ==&igsi=MXJ4OTMwdzMxb2x1dQ==" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5ZM17.8 6.2a1.2 1.2 0 1 1-1.2-1.2 1.2 1.2 0 0 1 1.2 1.2Z"/></svg></span><div><small>إنستغرام</small><span>@nafs_404</span></div></a>
+          <a class="contact-link" href="https://www.tiktok.com/@nafs.404.404?_r=1&_t=ZS-98vz4ILQ1Lx" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.5 1.8 4 4.4 4.2v3.1c-1.7.1-3.2-.5-4.4-1.5v6.6a6.6 6.6 0 1 1-5.7-6.5v3.2a3.5 3.5 0 1 0 2.6 3.4V3h3.1Z"/></svg></span><div><small>تيك توك</small><span>@nafs.404.404</span></div></a>
+        </div>
+      </section>
+
+    </main>
+    <footer><span>نَفْـس : 404</span></footer>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    const intro = document.getElementById('intro');
+    const site = document.getElementById('site');
+    const validViews = ['home','library','community','award','about'];
+    const backend = window.SUPABASE_CONFIG;
+    document.getElementById('decode').addEventListener('click', () => { intro.classList.add('gone'); site.classList.add('ready'); });
+    function showView(id) {
+      if (!validViews.includes(id)) id = 'home';
+      document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === id));
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.dataset.view === id));
+      if (id === 'community') requestAnimationFrame(clearSignatureCanvas);
+      window.scrollTo({ top:0, behavior:'smooth' });
+      history.replaceState(null, '', '#' + id);
+    }
+    document.querySelectorAll('[data-view]').forEach(control => control.addEventListener('click', event => { event.preventDefault(); showView(control.dataset.view); }));
+    document.querySelectorAll('.interactive-stage').forEach(stage => {
+      const art = stage.querySelector('.tilt-art');
+      if (!art) return;
+      stage.addEventListener('pointermove', event => {
+        const bounds = stage.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        art.style.animationPlayState = 'paused';
+        art.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg) translateY(-5px)`;
+      });
+      stage.addEventListener('pointerleave', () => { art.style.animationPlayState = ''; art.style.transform = ''; });
+    });
+    document.getElementById('description').addEventListener('input', event => { document.getElementById('count').textContent = `${event.target.value.length}/50`; });
+
+    const messageFor = (error) => ({
+      invalid_serial: 'الرقم التسلسلي غير صحيح. تأكد من كتابته كما هو على ظهر الكتاب.',
+      already_submitted: 'تم استخدام هذا الرقم من قبل في هذا القسم، ولا يمكن إرسال مشاركة أخرى.',
+      invalid_details: 'يرجى مراجعة الاسم ووسيلة التواصل.',
+      missing_file: 'يرجى إرفاق جميع الملفات المطلوبة.',
+      unsupported_file: 'نوع الملف غير مسموح. استخدم JPG أو PNG أو WEBP، وPDF للجائزة فقط.',
+      file_too_large: 'حجم الملف أكبر من الحد المسموح به.',
+      invalid_award_entry: 'أدخل وصفًا مختصرًا وأرفق صورة أو ملف PDF صالحًا.',
+      upload_failed: 'تعذّر رفع الملف. تحقق من اتصالك وحاول مرة أخرى.',
+      server_configuration_error: 'إعدادات الحفظ غير مكتملة. تواصل مع إدارة الموقع.',
+      server_error: 'حدث خطأ غير متوقع. حاول مرة أخرى بعد قليل.'
+    }[error] || 'تعذّر إرسال الطلب. حاول مرة أخرى.');
+
+    async function sendToSupabase(formData) {
+      if (!backend?.url || !backend?.publishableKey) throw new Error('server_configuration_error');
+      const response = await fetch(`${backend.url}/functions/v1/submit-entry`, {
+        method: 'POST', headers: { apikey: backend.publishableKey }, body: formData
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || !body.success) throw new Error(body.error || 'server_error');
+      return body;
+    }
+
+    async function checkSerial(input, message) {
+      const serial = input.value.trim();
+      if (!serial) return;
+      if (!/^\d{10}$/.test(serial)) { message.textContent = 'الرقم التسلسلي يجب أن يتكون من 10 أرقام.'; return; }
+      try {
+        const response = await fetch(`${backend.url}/functions/v1/submit-entry`, {
+          method: 'POST', headers: { apikey: backend.publishableKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'verify', serial })
+        });
+        const body = await response.json();
+        message.textContent = body.valid ? 'الرقم صحيح، يمكنك إكمال بياناتك.' : messageFor(body.error);
+      } catch { message.textContent = 'تعذّر التحقق الآن. يمكنك المحاولة عند الإرسال.'; }
+    }
+
+    document.querySelectorAll('input[name="serial"]').forEach(input => {
+      input.addEventListener('change', () => checkSerial(input, input.form.querySelector('.form-message')));
+      input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 10); });
+    });
+
+    const canvas = document.getElementById('signature-canvas');
+    const signatureStatus = document.getElementById('signature-status');
+    let signatureMode = 'draw', signatureDrawn = false, drawing = false, lastPoint = null;
+    function configureSignatureCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return false;
+      const width = Math.round(rect.width * devicePixelRatio), height = Math.round(rect.height * devicePixelRatio);
+      if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+      const context = canvas.getContext('2d'); context.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      context.lineCap = 'round'; context.lineJoin = 'round'; context.lineWidth = 3; context.strokeStyle = '#06100f';
+      return true;
+    }
+    function clearSignatureCanvas() {
+      if (!configureSignatureCanvas()) return;
+      const context = canvas.getContext('2d');
+      context.save(); context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height); context.restore();
+      signatureDrawn = false; signatureStatus.textContent = 'ارسم توقيعك بالماوس أو الإصبع.';
+    }
+    function point(event) { const r = canvas.getBoundingClientRect(); return { x:event.clientX-r.left, y:event.clientY-r.top }; }
+    canvas.addEventListener('pointerdown', event => { if (!configureSignatureCanvas()) return; drawing = true; lastPoint = point(event); canvas.setPointerCapture(event.pointerId); });
+    canvas.addEventListener('pointermove', event => { if (!drawing) return; const next = point(event), c = canvas.getContext('2d'); c.beginPath(); c.moveTo(lastPoint.x,lastPoint.y); c.lineTo(next.x,next.y); c.stroke(); lastPoint = next; signatureDrawn = true; signatureStatus.textContent = 'تم تسجيل التوقيع.'; });
+    canvas.addEventListener('pointerup', () => { drawing = false; });
+    canvas.addEventListener('pointercancel', () => { drawing = false; });
+    document.getElementById('clear-signature').addEventListener('click', clearSignatureCanvas);
+    document.querySelectorAll('[data-signature-mode]').forEach(button => button.addEventListener('click', () => {
+      signatureMode = button.dataset.signatureMode;
+      document.querySelectorAll('[data-signature-mode]').forEach(item => item.classList.toggle('active', item === button));
+      document.getElementById('signature-draw-panel').hidden = signatureMode !== 'draw';
+      document.getElementById('signature-upload-panel').hidden = signatureMode !== 'upload';
+      if (signatureMode === 'draw') requestAnimationFrame(clearSignatureCanvas);
+    }));
+    function canvasFile() { return new Promise(resolve => canvas.toBlob(blob => resolve(blob ? new File([blob], 'signature.png', { type:'image/png' }) : null), 'image/png')); }
+
+    document.getElementById('award-form').addEventListener('submit', async event => {
+      event.preventDefault(); const form = event.currentTarget, message = document.getElementById('award-message'), button = form.querySelector('button[type="submit"]');
+      message.textContent = 'جارٍ إرسال طلبك...'; button.disabled = true;
+      try { const data = new FormData(form); data.set('action', 'award'); await sendToSupabase(data); form.reset(); document.getElementById('count').textContent = '0/50'; message.textContent = 'تم إرسال طلبك وملف مشاركتك بنجاح. شكرًا لمشاركتك في جائزة M.A.G.T.'; }
+      catch (error) { message.textContent = messageFor(error.message); } finally { button.disabled = false; }
+    });
+    document.getElementById('community-form').addEventListener('submit', async event => {
+      event.preventDefault(); const form = event.currentTarget, message = document.getElementById('community-message'), button = form.querySelector('button[type="submit"]');
+      if (signatureMode === 'draw' && !signatureDrawn) { message.textContent = 'ارسم توقيعك أولًا أو اختر رفع صورة توقيع.'; return; }
+      message.textContent = 'جارٍ رفع مشاركتك...'; button.disabled = true;
+      try { const data = new FormData(form); data.set('action', 'community'); if (signatureMode === 'draw') data.set('signature', await canvasFile()); await sendToSupabase(data); form.reset(); clearSignatureCanvas(); message.textContent = 'تم إرسال بياناتك وصورتك وتوقيعك بنجاح. شكرًا لانضمامك إلى مجتمع 404.'; }
+      catch (error) { message.textContent = messageFor(error.message); } finally { button.disabled = false; }
+    });
+    if (validViews.includes(location.hash.slice(1))) showView(location.hash.slice(1));
+  </script>
+</body>
+</html>
