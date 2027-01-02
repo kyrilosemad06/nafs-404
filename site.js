@@ -1,10 +1,21 @@
     const site = document.getElementById('site');
     const scrollBehavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
     const validViews = ['home','library','community','about'];
+    let navigationLocked=false;
+    function setActiveNavigation(id){
+      document.querySelectorAll('.nav-link').forEach(link=>{
+        const active=link.dataset.view===id;
+        link.classList.toggle('active',active);
+        if(active)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    }
     const backend = window.SUPABASE_CONFIG;
     document.getElementById('decode').addEventListener('click', () => document.getElementById('features').scrollIntoView({behavior:scrollBehavior(),block:'start'}));
     function showView(id, updateHistory = true) {
       if (!validViews.includes(id)) id = 'home';
+      navigationLocked=true;
+      setActiveNavigation(id);
       const target=document.getElementById(id);
       target?.scrollIntoView({behavior:scrollBehavior(),block:'start'});
       if(updateHistory && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
@@ -13,7 +24,27 @@
     document.querySelectorAll('[data-view]').forEach(control => control.addEventListener('click', event => { event.preventDefault(); showView(control.dataset.view); }));
     const header=site.querySelector('header'),progressFill=document.getElementById('scroll-progress-fill');
     let scrollFrame=0;
-    function updateScrollChrome(){scrollFrame=0;const max=document.documentElement.scrollHeight-innerHeight;progressFill.style.transform=`scaleX(${max>0?scrollY/max:0})`;header.classList.toggle('scrolled',scrollY>22);}
+    function updateScrollChrome(){
+      scrollFrame=0;
+      const max=document.documentElement.scrollHeight-innerHeight;
+      progressFill.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+      header.classList.toggle('scrolled',scrollY>22);
+      if(!navigationLocked){
+        const sections=[...document.querySelectorAll('.view')];
+        const marker=header.getBoundingClientRect().height+24;
+        let current=sections[0]?.id || 'home';
+        for(const section of sections)if(section.getBoundingClientRect().top<=marker)current=section.id;
+        if(max>0 && scrollY>=max-2)current=sections.at(-1)?.id || current;
+        setActiveNavigation(current);
+      }
+    }
+    const unlockNavigation=()=>{navigationLocked=false;};
+    addEventListener('wheel',unlockNavigation,{passive:true});
+    addEventListener('touchstart',unlockNavigation,{passive:true});
+    addEventListener('pointerdown',unlockNavigation,{passive:true});
+    addEventListener('keydown',event=>{
+      if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))unlockNavigation();
+    });
     addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScrollChrome)},{passive:true});
     addEventListener('resize',updateScrollChrome);updateScrollChrome();
     const revealTargets=document.querySelectorAll('.view > .page-head,.feature,.shop-card,.community-layout,.contacts,.team-member');
@@ -22,8 +53,6 @@
       document.documentElement.classList.add('reveal-ready');
       const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-revealed');revealObserver.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -36px 0px'});
       revealTargets.forEach(node=>revealObserver.observe(node));
-      const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.nav-link').forEach(link=>{const active=link.dataset.view===entry.target.id;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}}),{rootMargin:'-28% 0px -58% 0px',threshold:0});
-      document.querySelectorAll('.view').forEach(section=>navObserver.observe(section));
     }
     document.querySelectorAll('.interactive-stage').forEach(stage => {
       const art = stage.querySelector('.tilt-art');

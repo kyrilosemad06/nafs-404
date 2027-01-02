@@ -50,10 +50,14 @@
 
   function renderPayment() {
     const glyphs = { instapay:'↗', vodafone:'▣', orange:'↔' };
+    const logos = { instapay:'assets/payments/instapay.webp', vodafone:'assets/payments/vodafone.webp', orange:'assets/payments/orange.webp' };
     paymentOptions.innerHTML = methods.map(item => `
       <button class="payment-method ${item.id === selectedPayment ? 'selected' : ''}" type="button" role="radio"
         aria-checked="${item.id === selectedPayment}" tabindex="${item.id === selectedPayment ? '0' : '-1'}" data-payment="${escapeHtml(item.id)}" style="--method-color:${escapeHtml(item.color || '#72CDB1')}">
-        <span class="payment-glyph" aria-hidden="true">${glyphs[item.id] || '↗'}</span><span>${escapeHtml(item.name)}</span>
+        ${logos[item.id]
+          ? `<span class="payment-logo-wrap ${escapeHtml(item.id)}" aria-hidden="true"><img src="${logos[item.id]}" alt=""></span>`
+          : `<span class="payment-glyph" aria-hidden="true">${glyphs[item.id] || '↗'}</span>`}
+        <span>${escapeHtml(item.name)}</span>
       </button>`).join('');
     const current = method();
     paidCheck.checked = false;

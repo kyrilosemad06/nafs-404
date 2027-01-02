@@ -403,3 +403,38 @@ input[type=file]::file-selector-button{
 @media(forced-colors:active){
   .brand > span,.path-number,.intro-mark{-webkit-text-fill-color:currentColor;background:none}
 }
+
+.resume-order{
+  display:flex;
+  width:fit-content;
+  max-width:100%;
+  margin:24px auto 0;
+  text-align:center;
+}
+.resume-order[hidden]{display:none!important}
+.payment-method .payment-logo-wrap{
+  display:grid;
+  place-items:center;
+  width:min(88px,90%);
+  height:46px;
+}
+.payment-method .payment-logo-wrap img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:0;
+}
+.payment-method .payment-logo-wrap.vodafone,
+.payment-method .payment-logo-wrap.orange{width:46px;height:46px}
+.payment-method .payment-logo-wrap.orange{
+  padding:4px;
+  border-radius:10px;
+  background:var(--ivory);
+}
+.checkout-stepper li.done b{color:var(--obsidian)}
+@media(max-width:600px){
+  .payment-method .payment-logo-wrap{height:37px}
+  .payment-method .payment-logo-wrap.vodafone,
+  .payment-method .payment-logo-wrap.orange{width:37px;height:37px}
+}
