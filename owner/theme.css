@@ -27,3 +27,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{
   outline-offset:3px;
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+#community-admin{margin-top:28px}
+#community-admin input[type=number]{width:90px}
+#community-admin textarea{display:block;width:100%;margin:12px 0}
+#community-admin [hidden]{display:none!important}
+#community-admin .entry-image{display:block;max-width:min(100%,440px);max-height:500px;object-fit:contain;margin-top:12px;border-radius:12px}
+#community-admin .actions{margin-top:12px}

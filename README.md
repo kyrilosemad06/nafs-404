@@ -1,46 +1,32 @@
-# Nafs 404 storefront
+# نَفْس 404
 
-This folder contains the Arabic storefront, the NAFS404 v1.4 Android APK, and the order/owner flow.
+الموقع يعمل على Vercel Functions مع Upstash Redis للطلبات والأرقام التسلسلية، وVercel Blob الخاص لصور المجتمع وتوقيعاته. لا يحتاج الموقع إلى Supabase.
 
-## Frontend files
+## ربط المشروع
 
-- `index.html` contains the RTL landing sections and inline checkout markup.
-- `site.css` contains the Nafs design styles, responsive layout, and reduced-motion rules.
-- `site.js` handles section navigation, scroll progress, reveals, and the existing community form.
-- `checkout.js` handles the three checkout stages, validation, payment selection, and order tracking.
-- `store-config.js` contains public payment destinations and support contact settings.
+1. ارفع محتويات المجلد إلى مستودع Git واستورده في Vercel. اختر **Other** كإطار عمل، وNode.js 22.x. اترك Build Command الافتراضي. يجب رفع `package.json` و`package-lock.json` مع الملفات.
+2. من **Storage → Marketplace** أنشئ أو اربط Upstash Redis بالمشروع. أضف `UPSTASH_REDIS_REST_URL` و`UPSTASH_REDIS_REST_TOKEN` إن لم يضفهما التكامل تلقائيًا. يدعم الكود أيضًا `KV_REST_API_URL` و`KV_REST_API_TOKEN`.
+3. من **Storage** أنشئ Vercel Blob بوضع **Private** واربطه بالمشروع. يجب أن تكون بيئة النشر المطلوبة مشمولة في الربط. عند العمل محليًا يمكن استخدام `BLOB_READ_WRITE_TOKEN` من إعدادات المشروع، مع إبقائه سرًا.
+4. في **Settings → Environment Variables** أضف `OWNER_TOKEN` لكلمة مرور لوحة المالك و`COMMUNITY_SERIAL_SECRET` لسر الأرقام التسلسلية. استخدم قيمتين عشوائيتين مختلفتين طويلتين. تغيير سر الأرقام يجعل الأرقام الصادرة سابقًا غير صالحة.
+5. أعد النشر بعد ضبط المتغيرات. اختر Production للمتجر الحي، ويمكن استخدام مخازن منفصلة لبيئة Preview.
 
-The landing page scrolls naturally from the hero to the purchase, community, and about sections. The initial entry screen is now an optional action in the hero.
+لتوليد قيمة عشوائية محليًا شغّل الأمر التالي مرتين واحفظ كل قيمة في المتغير المناسب فقط.
 
-## Order flow
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
 
-- Printed book: 250 EGP; the customer enters shipping details and chooses a transfer method.
-- Electronic edition: 99 EGP; the customer downloads the APK, enters the app's device code, and creates an order.
-- Checkout follows three steps: customer details, transfer method and payment confirmation, then order tracking.
-- The customer sends the order ID and transfer screenshot to the configured WhatsApp number, or to the store support email when no WhatsApp number is set.
-- The owner reviews the transfer at `/owner`. For app orders, the owner page signs `book1:<device-code>` locally using the app's ECDSA P-256 private key. Only the signed activation code is sent to the API. The API checks it against the public key embedded in the APK before saving it.
-- The customer's open order page checks for approval and shows the activation code after approval.
+## استخدام لوحة المالك
 
-## Vercel setup
+- افتح `/owner` وأدخل قيمة `OWNER_TOKEN`.
+- لمجتمع 404، حدد عدد الأرقام من 1 إلى 100 ثم اضغط إصدار أرقام تسلسلية. احفظ CSV فورًا واطبع رقمًا واحدًا لكل نسخة. لا يمكن استعادة نص الأرقام من لوحة المالك بعد إغلاق الصفحة.
+- يستطيع القارئ استخدام الرقم مرة واحدة وإرسال صورته وتوقيعه. تظهر المشاركات للمالك ويمكنه عرض الملفات الخاصة وقبولها أو رفضها.
+- الطلبات تبدأ قيد المراجعة. تحقق من وصول التحويل ثم وافق من لوحة المالك. لتفعيل التطبيق، ألصق المفتاح الخاص PKCS#8 المطابق للتطبيق في اللوحة عند الحاجة. لا تضع المفتاح في الملفات المنشورة.
+- روابط التحويل وواتساب في `store-config.js`. راجعها قبل النشر. السعر 250 جنيهًا للورقي و99 جنيهًا للرقمي، ويحدد الخادم السعر أيضًا.
 
-Deploy this directory as a Vercel project with the Other framework preset. Connect an Upstash Redis database and set these environment variables in Vercel:
+## ملاحظات التشغيل
 
-| Variable | Value |
-| --- | --- |
-| `UPSTASH_REDIS_REST_URL` | Upstash REST URL |
-| `UPSTASH_REDIS_REST_TOKEN` | Upstash REST token |
-| `OWNER_TOKEN` | Long private password for `/owner` |
-
-Redeploy after adding the variables. The browser needs the owner password to view and update orders. Keep the ECDSA private key out of this project and paste it into `/owner` only when approving an app order.
-
-## Public storefront settings
-
-The public destinations, InstaPay link, and WhatsApp number are in `store-config.js`. Review them before deployment. Unconfigured payment methods cannot be submitted. Payment logos are in `assets/payments`. Prices are displayed in the storefront and enforced by the API as 250 EGP for a book and 99 EGP for the app.
-
-The transfer checkbox is a customer declaration only. Orders start as `pending` and become `approved` only after an authenticated owner reviews the actual transfer in `/owner`. The checkout retrieves this status from the API. Retried submissions use the same request ID to avoid duplicate orders.
-
-The existing Supabase configuration remains for the Community 404 form only. Storefront orders use the Vercel API and Upstash Redis.
-
-## Verification performed
-
-The frontend was exercised in a local Chromium browser at desktop and mobile widths, including navigation, reduced motion, validation, all checkout stages, tracking, and an app activation display. The API was exercised against a mocked Redis service for validation, retry deduplication, owner authorization, and status handling. Live transfers and signing with the original private key require the deployment settings and key described above.
+- رفع الصور من المتصفح يضغط الملفات الكبيرة ضمن حدود طلبات Vercel Functions. تحفظ الملفات في Blob الخاص، وتُعرض للمالك عبر مسار يتطلب كلمة المرور.
+- تأكيد العميل للتحويل يسجل الطلب فقط. إصدار كود التطبيق يتطلب موافقة المالك والتحقق من التوقيع.
+- الخدمات الخارجية المستخدمة للدفع اليدوي وواتساب تعمل عبر روابطها. لا يقرأ الموقع التحويلات البنكية تلقائيًا.
+- الاختبارات المحلية تستخدم خدمات محاكاة. يلزم اختبار رفع صورة ومراجعتها وطلب تجريبي بعد ربط مخازن Vercel وUpstash الفعلية.

@@ -10,7 +10,6 @@
         else link.removeAttribute('aria-current');
       });
     }
-    const backend = window.SUPABASE_CONFIG;
     document.getElementById('decode').addEventListener('click', () => document.getElementById('features').scrollIntoView({behavior:scrollBehavior(),block:'start'}));
     function showView(id, updateHistory = true) {
       if (!validViews.includes(id)) id = 'home';
@@ -77,14 +76,12 @@
       file_too_large: 'حجم الملف أكبر من الحد المسموح به.',
       upload_failed: 'تعذّر رفع الملف. تحقق من اتصالك وحاول مرة أخرى.',
       server_configuration_error: 'إعدادات الحفظ غير مكتملة. تواصل مع إدارة الموقع.',
+      rate_limited: 'محاولات كثيرة. حاول مرة أخرى بعد قليل.',
       server_error: 'حدث خطأ غير متوقع. حاول مرة أخرى بعد قليل.'
     }[error] || 'تعذّر إرسال الطلب. حاول مرة أخرى.');
 
-    async function sendToSupabase(formData) {
-      if (!backend?.url || !backend?.publishableKey) throw new Error('server_configuration_error');
-      const response = await fetch(`${backend.url}/functions/v1/submit-entry`, {
-        method: 'POST', headers: { apikey: backend.publishableKey }, body: formData
-      });
+    async function sendCommunity(formData) {
+      const response = await fetch('/api/community', {method:'POST',body:formData});
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.success) throw new Error(body.error || 'server_error');
       return body;
@@ -95,8 +92,8 @@
       if (!serial) return;
       if (!/^\d{10}$/.test(serial)) { message.textContent = 'الرقم التسلسلي يجب أن يتكون من 10 أرقام.'; return; }
       try {
-        const response = await fetch(`${backend.url}/functions/v1/submit-entry`, {
-          method: 'POST', headers: { apikey: backend.publishableKey, 'Content-Type': 'application/json' },
+        const response = await fetch('/api/community', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'verify', serial })
         });
         const body = await response.json();
@@ -142,11 +139,45 @@
     }));
     function canvasFile() { return new Promise(resolve => canvas.toBlob(blob => resolve(blob ? new File([blob], 'signature.png', { type:'image/png' }) : null), 'image/png')); }
 
+    async function prepareImage(file, originalLimit, uploadLimit) {
+      if (!file?.size) throw new Error('missing_file');
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('unsupported_file');
+      if (file.size > originalLimit) throw new Error('file_too_large');
+      if (file.size <= uploadLimit) return file;
+      let bitmap;
+      try { bitmap = await createImageBitmap(file); } catch { throw new Error('unsupported_file'); }
+      try {
+        const surface = document.createElement('canvas');
+        let scale = Math.min(1, 2000 / Math.max(bitmap.width,bitmap.height));
+        for (let attempt=0;attempt<5;attempt++,scale*=.75) {
+          surface.width = Math.max(1,Math.round(bitmap.width*scale));
+          surface.height = Math.max(1,Math.round(bitmap.height*scale));
+          const context = surface.getContext('2d');
+          context.fillStyle='#fff'; context.fillRect(0,0,surface.width,surface.height);
+          context.drawImage(bitmap,0,0,surface.width,surface.height);
+          const blob = await new Promise(resolve=>surface.toBlob(resolve,'image/jpeg',.85-attempt*.1));
+          if (blob && blob.size<=uploadLimit) return new File([blob],'image.jpg',{type:'image/jpeg'});
+        }
+        throw new Error('file_too_large');
+      } finally { bitmap.close(); }
+    }
+    let communityRequestId = '';
+
     document.getElementById('community-form').addEventListener('submit', async event => {
       event.preventDefault(); const form = event.currentTarget, message = document.getElementById('community-message'), button = form.querySelector('button[type="submit"]');
       if (signatureMode === 'draw' && !signatureDrawn) { message.textContent = 'ارسم توقيعك أولًا أو اختر رفع صورة توقيع.'; return; }
       message.textContent = 'جارٍ رفع مشاركتك...'; button.disabled = true;
-      try { const data = new FormData(form); data.set('action', 'community'); if (signatureMode === 'draw') data.set('signature', await canvasFile()); await sendToSupabase(data); form.reset(); clearSignatureCanvas(); message.textContent = 'تم إرسال بياناتك وصورتك وتوقيعك بنجاح. شكرًا لانضمامك إلى مجتمع 404.'; }
+      try {
+        const data = new FormData(form);
+        communityRequestId ||= crypto.randomUUID();
+        data.set('requestId',communityRequestId);
+        data.set('photo',await prepareImage(data.get('photo'),5*1024*1024,2.5*1024*1024));
+        const signature = signatureMode === 'draw' ? await canvasFile() : data.get('signature');
+        data.set('signature',await prepareImage(signature,2*1024*1024,1024*1024));
+        await sendCommunity(data);
+        form.reset(); clearSignatureCanvas(); communityRequestId='';
+        message.textContent = 'تم إرسال بياناتك وصورتك وتوقيعك بنجاح. شكرًا لانضمامك إلى مجتمع 404.';
+      }
       catch (error) { message.textContent = messageFor(error.message); } finally { button.disabled = false; }
     });
     if (validViews.includes(location.hash.slice(1))) showView(location.hash.slice(1),false);
