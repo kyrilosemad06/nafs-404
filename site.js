@@ -89,7 +89,7 @@
       const width = Math.round(rect.width * devicePixelRatio), height = Math.round(rect.height * devicePixelRatio);
       if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
       const context = canvas.getContext('2d'); context.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-      context.lineCap = 'round'; context.lineJoin = 'round'; context.lineWidth = 3; context.strokeStyle = '#06100f';
+      context.lineCap = 'round'; context.lineJoin = 'round'; context.lineWidth = 3; context.strokeStyle = '#090F0F';
       return true;
     }
     function clearSignatureCanvas() {

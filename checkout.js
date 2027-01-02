@@ -52,7 +52,7 @@
     const glyphs = { instapay:'↗', vodafone:'▣', orange:'↔' };
     paymentOptions.innerHTML = methods.map(item => `
       <button class="payment-method ${item.id === selectedPayment ? 'selected' : ''}" type="button" role="radio"
-        aria-checked="${item.id === selectedPayment}" tabindex="${item.id === selectedPayment ? '0' : '-1'}" data-payment="${escapeHtml(item.id)}" style="--method-color:${escapeHtml(item.color || '#68e4be')}">
+        aria-checked="${item.id === selectedPayment}" tabindex="${item.id === selectedPayment ? '0' : '-1'}" data-payment="${escapeHtml(item.id)}" style="--method-color:${escapeHtml(item.color || '#72CDB1')}">
         <span class="payment-glyph" aria-hidden="true">${glyphs[item.id] || '↗'}</span><span>${escapeHtml(item.name)}</span>
       </button>`).join('');
     const current = method();
