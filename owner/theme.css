@@ -1,0 +1,17 @@
+:root{--purple:#763fed;--purple-light:#c1a8ff;--purple-deep:#6330d1}
+button{
+  background:linear-gradient(115deg,var(--purple-deep),var(--purple));
+  color:#fff;
+  transition:background .2s ease,box-shadow .2s ease;
+}
+button:hover{box-shadow:0 4px 16px rgba(118,63,237,.28)}
+button[data-reject],#clearKey{
+  background:rgba(118,63,237,.1);
+  color:var(--purple-light);
+  border:1px solid rgba(160,119,255,.45);
+}
+button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--purple-light);
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}

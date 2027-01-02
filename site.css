@@ -181,3 +181,76 @@
 @media(prefers-reduced-motion:reduce){
   .platform-light{animation:none;opacity:.85}
 }
+
+/* Purple accents for interactive controls */
+:root{
+  --purple:#763fed;
+  --purple-deep:#6330d1;
+  --purple-hover:#8046ef;
+  --purple-light:#c1a8ff;
+  --purple-line:rgba(160,119,255,.48);
+  --purple-wash:rgba(118,63,237,.13);
+}
+.cta,.submit,.decode{
+  background:linear-gradient(115deg,var(--purple-deep),var(--purple));
+  border:1px solid #9d76ff;
+  color:#fff;
+}
+.cta:hover,.submit:hover,.decode:hover{
+  background:linear-gradient(115deg,#6b34dc,var(--purple-hover));
+  box-shadow:0 7px 22px rgba(118,63,237,.28);
+}
+.cta:active,.submit:active,.decode:active,.ghost:active{
+  transform:translateY(0);
+  box-shadow:none;
+}
+.ghost{
+  color:var(--purple-light);
+  border-color:var(--purple-line);
+  background:var(--purple-wash);
+}
+.ghost:hover{
+  background:rgba(118,63,237,.23);
+  border-color:var(--purple-light);
+}
+.nav-link:hover,.nav-link.active{
+  color:var(--purple-light);
+  box-shadow:inset 0 -2px var(--purple);
+}
+.scroll-progress span{background:linear-gradient(90deg,var(--green-deep),var(--purple))}
+.shop-card:hover{border-color:var(--purple-line)}
+.shop-kicker{
+  color:var(--purple-light);
+  border-color:rgba(160,119,255,.25);
+  background:var(--purple-wash);
+}
+.shop-card .shop-action:focus-visible,.cta:focus-visible,.submit:focus-visible,
+.ghost:focus-visible,.decode:focus-visible,.nav-link:focus-visible{
+  outline:2px solid var(--purple-light);
+  outline-offset:3px;
+}
+input:focus,textarea:focus{
+  border-color:var(--purple-light);
+  box-shadow:0 0 0 3px rgba(118,63,237,.22);
+}
+.checkout-stepper li.on{color:var(--purple-light)}
+.checkout-stepper li.on b{
+  background:var(--purple);
+  border-color:var(--purple-light);
+  color:#fff;
+}
+.payment-method:hover,.copy-account:hover{border-color:var(--purple-light)}
+.copy-account{color:var(--purple-light);border-color:var(--purple-line)}
+.signature-choice button.active{
+  color:var(--purple-light);
+  border-color:var(--purple-line);
+  background:var(--purple-wash);
+}
+.step-next:disabled,.checkout-actions .submit:disabled{
+  transform:none;
+  box-shadow:none;
+}
+input[type=file]::file-selector-button{
+  background:var(--purple-deep);
+  color:#fff;
+}
