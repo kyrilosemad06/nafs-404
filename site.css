@@ -254,3 +254,84 @@ input[type=file]::file-selector-button{
   background:var(--purple-deep);
   color:#fff;
 }
+
+/* Reading rhythm and section spacing */
+.hero h1,.hero h1 .hero-subtitle,.brand{letter-spacing:normal}
+.hero h1{line-height:1.25;margin-bottom:22px}
+.hero p{max-width:590px;line-height:2.15;text-wrap:pretty}
+.hero-actions{gap:12px;margin-top:32px}
+.section-title,.page-head{margin-bottom:40px}
+.section-title h2,.page-head h2{line-height:1.4;text-wrap:balance}
+.section-title p,.page-head p{margin:10px 0 0;line-height:1.9;text-wrap:pretty}
+.view:not(#home){position:relative}
+.view:not(#home)::before{
+  content:"";
+  position:absolute;
+  top:0;
+  inset-inline:8%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(104,228,190,.18),rgba(160,119,255,.2),transparent);
+  pointer-events:none;
+}
+.shop-copy h3{line-height:1.45;margin:4px 0 9px}
+.shop-copy p{line-height:1.9;text-wrap:pretty}
+.shop-copy .price{line-height:1.35}
+
+/* Glass display surfaces and perspective grid */
+.shop-visual{
+  background:
+    radial-gradient(ellipse at 50% 73%,rgba(118,63,237,.16),transparent 58%),
+    linear-gradient(180deg,rgba(7,19,17,.18) 32%,rgba(25,35,39,.46) 72%,rgba(8,18,17,.18));
+}
+.shop-visual::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:-22%;
+  right:-22%;
+  bottom:-7%;
+  height:52%;
+  background-image:
+    linear-gradient(rgba(172,142,255,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(172,142,255,.16) 1px,transparent 1px);
+  background-size:28px 17px;
+  transform:perspective(140px) rotateX(52deg);
+  transform-origin:center bottom;
+  mask-image:radial-gradient(ellipse at 50% 70%,#000 5%,transparent 72%);
+  pointer-events:none;
+}
+.physical-card .book-visual{
+  background:
+    radial-gradient(ellipse at 38% 52%,rgba(214,160,98,.09),transparent 48%),
+    radial-gradient(ellipse at 50% 73%,rgba(118,63,237,.16),transparent 58%),
+    linear-gradient(180deg,rgba(7,19,17,.18) 32%,rgba(25,35,39,.46) 72%,rgba(8,18,17,.18));
+}
+.phone-visual .phone-mockup{box-shadow:0 14px 26px rgba(0,0,0,.35),0 0 18px rgba(118,63,237,.14)}
+
+/* Glass cards and navigation feedback */
+.shop-card,.feature,.form-card,.visual-card,.team-card{
+  border-color:rgba(142,255,220,.2);
+}
+.shop-card{
+  background:linear-gradient(155deg,rgba(19,42,35,.96),rgba(7,19,16,.98) 72%);
+}
+.shop-card:hover,.feature:hover{
+  border-color:rgba(160,119,255,.48);
+}
+.nav-link{border-radius:9px;transition:color .22s ease,background .22s ease,box-shadow .22s ease}
+.nav-link:hover,.nav-link.active{background:rgba(118,63,237,.08)}
+.cta,.submit,.ghost,.decode{
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .book-visual > img,.phone-visual > .phone-mockup{
+    animation:product-hover 5s ease-in-out infinite;
+  }
+}
+@keyframes product-hover{
+  0%,100%{translate:0 0}
+  50%{translate:0 -3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .book-visual > img,.phone-visual > .phone-mockup{animation:none}
+}
