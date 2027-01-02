@@ -22,7 +22,7 @@ export function canonicalDevice(text) {
 export async function makeOrder(body) {
   const type = body?.type;
   const method = body?.method;
-  if (!['book','app'].includes(type) || !['instapay','vodafone'].includes(method)) throw new Error('invalid_order');
+  if (!['book','app'].includes(type) || !['instapay','vodafone','orange'].includes(method)) throw new Error('invalid_order');
   const name = String(body.name || '').trim().slice(0,100);
   const phone = String(body.phone || '').trim().slice(0,32);
   if (name.length < 2 || !/^[+()\d\s-]{8,32}$/.test(phone)) throw new Error('invalid_details');
