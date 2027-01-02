@@ -95,3 +95,89 @@
   .contact-icon,.team-facebook{width:40px;height:40px}
   .team-phone .social-icon{width:34px;height:34px}
 }
+
+/* Floating product platforms */
+.shop-visual{
+  --visual-height:280px;
+  --platform-width:74%;
+  height:var(--visual-height);
+  isolation:isolate;
+  background:radial-gradient(ellipse at 50% 76%,rgba(118,63,237,.14),transparent 65%);
+}
+.phone-visual{--platform-width:60%}
+.platform-light{
+  position:absolute;
+  z-index:0;
+  left:50%;
+  bottom:0;
+  width:var(--platform-width);
+  max-width:300px;
+  height:64px;
+  transform:translateX(-50%);
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 47%,rgba(151,102,255,.42) 0%,rgba(118,63,237,.19) 37%,rgba(118,63,237,.07) 54%,transparent 73%);
+  animation:platform-breathe 4.5s ease-in-out infinite;
+}
+.platform-light::after{
+  content:"";
+  position:absolute;
+  left:12%;
+  right:12%;
+  bottom:0;
+  height:15px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(167,122,255,.30),rgba(118,63,237,.12) 45%,transparent 72%);
+}
+.product-platform{
+  position:absolute;
+  z-index:1;
+  left:50%;
+  bottom:12px;
+  width:var(--platform-width);
+  max-width:300px;
+  height:32px;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+.product-platform::before,.product-platform::after{
+  content:"";
+  position:absolute;
+  left:0;
+  width:100%;
+  border-radius:50%;
+}
+.product-platform::before{
+  bottom:0;
+  height:23px;
+  background:linear-gradient(180deg,#36205e 0%,#6333bb 45%,#2d1859 77%,#160e2d 100%);
+  box-shadow:0 2px 0 rgba(169,126,255,.52),0 7px 14px rgba(20,8,43,.65);
+}
+.product-platform::after{
+  top:0;
+  height:22px;
+  border:1px solid rgba(179,144,255,.72);
+  background:radial-gradient(ellipse at 50% 43%,#372064 0%,#563095 48%,#763fed 76%,#a47aff 87%,#5328a7 100%);
+  box-shadow:0 0 10px rgba(118,63,237,.48),inset 0 0 5px rgba(211,191,255,.35);
+}
+.book-visual > img,.phone-visual > .phone-mockup{
+  position:relative;
+  z-index:2;
+  align-self:end;
+  margin-bottom:47px;
+}
+.book-visual > img{max-height:calc(var(--visual-height) - 55px)}
+.phone-visual > .phone-mockup{
+  height:calc(var(--visual-height) - 55px);
+  width:auto;
+  aspect-ratio:145/258;
+}
+.phone-visual .phone-cover{height:76%;min-height:0}
+@keyframes platform-breathe{
+  0%,100%{opacity:.72}
+  50%{opacity:1}
+}
+@media(max-width:850px){.shop-visual{--visual-height:250px}}
+@media(max-width:600px){.shop-visual{--visual-height:255px}}
+@media(prefers-reduced-motion:reduce){
+  .platform-light{animation:none;opacity:.85}
+}
