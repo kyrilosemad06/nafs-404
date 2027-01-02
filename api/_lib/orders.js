@@ -1,4 +1,4 @@
-import { randomUUID, webcrypto } from 'node:crypto';
+import { createHash, randomUUID, webcrypto } from 'node:crypto';
 
 const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const publicKey = { kty:'EC', x:'XLAN_PwJEBaoweVhg_I52CwZcbFtWQpL2Q-Nc-DrJHM', y:'Z6I0WIp_SrmygXhNT6GWTnbDP-IesWPVL8WreOQBC6s', crv:'P-256' };
@@ -28,9 +28,15 @@ export async function makeOrder(body) {
   if (name.length < 2 || !/^[+()\d\s-]{8,32}$/.test(phone)) throw new Error('invalid_details');
   const device = type === 'app' ? canonicalDevice(body.device) : '';
   if (type === 'app' && !device) throw new Error('invalid_device_code');
-  const id = `NF-${randomUUID().replaceAll('-','').slice(0,10).toUpperCase()}`;
-  const order = { id, type, method, amount:type === 'book' ? 250 : 99, name, phone, governorate:String(body.governorate || '').trim().slice(0,80), address:String(body.address || '').trim().slice(0,240), device, status:'pending', createdAt:new Date().toISOString() };
-  await redis(['SET',keyFor(id),JSON.stringify(order),'EX',60*60*24*60]);
+  const governorate=String(body.governorate || '').trim().slice(0,80),address=String(body.address || '').trim().slice(0,240);
+  if(type==='book'&&(governorate.length<2||address.length<8))throw new Error('invalid_details');
+  const requestId=body.requestId || randomUUID();
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId))throw new Error('invalid_order');
+  const requestHash=createHash('sha256').update(requestId).digest('hex');
+  const id=`NF-${requestHash.slice(0,10).toUpperCase()}`;
+  const order = { id, requestHash, type, method, amount:type === 'book' ? 250 : 99, name, phone, governorate, address, device, status:'pending', createdAt:new Date().toISOString() };
+  const created=await redis(['SET',keyFor(id),JSON.stringify(order),'EX',60*60*24*60,'NX']);
+  if(!created){const existing=await getOrder(id);if(existing?.requestHash===requestHash)return existing;throw new Error('order_conflict');}
   return order;
 }
 

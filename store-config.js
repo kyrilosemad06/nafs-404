@@ -1,9 +1,10 @@
-// Public storefront settings. Update these sample payment destinations before launch.
+// Add the storefront's verified payment destinations before accepting orders.
 window.NAFS_STORE_CONFIG = {
-  whatsapp: '201508775843',
+  whatsapp: '', // International digits, e.g. 20 followed by the local number.
+  supportEmail: 'nafs404.com@gmail.com',
   payments: [
-    { id: 'instapay', name: 'إنستا باي', account: 'kyrilos06@instapay', link: 'https://ipn.eg/S/kyrilos06/instapay/3QEIdh', logo: 'assets/payments/instapay.png' },
-    { id: 'vodafone', name: 'فودافون كاش', account: '01225986832', color:'#E60000', logo: 'assets/payments/vodafone-cash.webp' },
-    { id: 'orange', name: 'أورنج كاش', account: '01225986832', color:'#FF7900', logo: 'assets/payments/orange-cash.webp' }
+    { id: 'instapay', name: 'إنستا باي', account: '', link: '', color:'#68e4be' },
+    { id: 'vodafone', name: 'فودافون كاش', account: '', color:'#1c9b7a' },
+    { id: 'orange', name: 'أورنج كاش', account: '', color:'#84e8c8' }
   ]
 };

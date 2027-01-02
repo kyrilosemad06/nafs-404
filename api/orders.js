@@ -14,7 +14,7 @@ export default async function handler(req,res) {
     }
     res.setHeader('Allow','GET, POST'); return res.status(405).json({error:'method_not_allowed'});
   } catch(error) {
-    const code=error.message==='invalid_order'||error.message==='invalid_details'||error.message==='invalid_device_code' ? 400 : 503;
+    const code=error.message==='order_conflict'?409:error.message==='invalid_order'||error.message==='invalid_details'||error.message==='invalid_device_code' ? 400 : 503;
     return res.status(code).json({error:error.message || 'server_error'});
   }
 }
