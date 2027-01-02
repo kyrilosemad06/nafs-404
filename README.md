@@ -35,7 +35,7 @@ Redeploy after adding the variables. The browser needs the owner password to vie
 
 ## Public storefront settings
 
-Add the store's verified payment accounts and optional InstaPay link and WhatsApp number to `store-config.js` before accepting orders. Unconfigured payment methods cannot be submitted. The reference site supplies no payment destinations or visual assets. Prices are displayed in the storefront and enforced by the API as 250 EGP for a book and 99 EGP for the app.
+The public destinations, InstaPay link, and WhatsApp number are in `store-config.js`. Review them before deployment. Unconfigured payment methods cannot be submitted. Payment logos are in `assets/payments`. Prices are displayed in the storefront and enforced by the API as 250 EGP for a book and 99 EGP for the app.
 
 The transfer checkbox is a customer declaration only. Orders start as `pending` and become `approved` only after an authenticated owner reviews the actual transfer in `/owner`. The checkout retrieves this status from the API. Retried submissions use the same request ID to avoid duplicate orders.
 

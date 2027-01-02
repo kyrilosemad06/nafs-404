@@ -438,3 +438,71 @@ input[type=file]::file-selector-button{
   .payment-method .payment-logo-wrap.vodafone,
   .payment-method .payment-logo-wrap.orange{width:37px;height:37px}
 }
+
+/* Payment brands are confined to their selection cards. */
+.payment-method{overflow:hidden;padding:14px 8px 10px;gap:6px}
+.payment-method::before{
+  content:"";
+  position:absolute;
+  top:0;
+  inset-inline:10%;
+  height:3px;
+  border-radius:0 0 4px 4px;
+  background:var(--method-color,var(--mint));
+  opacity:.9;
+}
+.payment-method.selected{
+  border-color:var(--method-color,var(--mint));
+  background:color-mix(in srgb,var(--method-color,var(--mint)) 9%,var(--moss));
+  box-shadow:0 4px 14px color-mix(in srgb,var(--method-color,var(--mint)) 16%,transparent);
+}
+.payment-method .payment-tag{
+  color:var(--ivory);
+  background:color-mix(in srgb,var(--method-color) 25%,var(--moss));
+  border:1px solid color-mix(in srgb,var(--method-color) 55%,transparent);
+  border-radius:999px;
+  padding:2px 7px;
+  font-size:10px;
+  line-height:1.5;
+}
+.checkout-help{text-align:center;margin:16px 0 0;font-size:13px}
+.checkout-help a{color:var(--mint);text-underline-offset:4px}
+.order-status-icon{
+  display:grid;
+  place-items:center;
+  width:66px;
+  height:66px;
+  margin:0 auto 15px;
+  border:1px solid rgba(191,198,202,.38);
+  border-radius:50%;
+  background:var(--moss);
+  color:var(--mint);
+}
+.order-status-icon svg{width:32px;height:32px}
+.order-result h3{margin:0 0 8px}
+.order-ref-row{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.order-result .receipt-link,.support-whatsapp{
+  color:var(--obsidian);
+  background:var(--mint);
+  border-color:var(--mint);
+}
+.order-result .receipt-link:hover,.support-whatsapp:hover{background:var(--ivory)}
+.social-heading{text-align:center;margin:0 0 20px;color:var(--silver);font-size:21px}
+.support-panel{
+  max-width:760px;
+  margin:0 auto 28px;
+  padding:27px 20px;
+  border:1px solid rgba(191,198,202,.2);
+  border-radius:22px;
+  background:var(--moss);
+  text-align:center;
+}
+.support-panel h2{margin:0;font-size:25px;color:var(--ivory)}
+.support-panel p{color:var(--soft);margin:7px 0 16px}
+.support-whatsapp{gap:9px}
+.support-whatsapp img{width:28px;height:28px;object-fit:contain}
+@media(max-width:600px){
+  .payment-method{min-height:108px;padding:17px 4px 7px;gap:4px}
+  .payment-method.selected::after{top:5px;inset-inline-end:5px;width:16px;height:16px;font-size:10px}
+  .payment-method .payment-tag{font-size:9px;padding:1px 5px}
+}

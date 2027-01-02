@@ -67,7 +67,7 @@
           </article>
         </div>
         <section class="checkout-card" id="checkout" hidden aria-live="polite"><div class="checkout-head"><div><span class="shop-kicker">إتمام الطلب</span><h3 id="checkout-title">بيانات الطلب</h3></div><button class="close-checkout" type="button" aria-label="إغلاق">×</button></div>
-          <ol class="checkout-stepper" id="checkout-stepper"><li class="on" data-step="1"><b>1</b><span>بياناتك</span></li><li data-step="2"><b>2</b><span>الدفع</span></li><li data-step="3"><b>3</b><span>التأكيد</span></li></ol>
+          <ol class="checkout-stepper" id="checkout-stepper"><li class="on" data-step="1"><b>1</b><span>بياناتك</span></li><li data-step="2"><b>2</b><span>الدفع</span></li><li data-step="3"><b>3</b><span>الطلب والكود</span></li></ol>
           <form id="order-form"><input type="hidden" name="type" id="order-type">
             <section class="order-pane on" data-pane="1"><div class="checkout-fields">
             <label class="field">الاسم بالكامل<input name="name" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="name-error"><span class="field-error" id="name-error"></span></label><label class="field">رقم الموبايل<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="32" pattern="[+()0-9\s-]{8,32}" aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></label>
@@ -76,7 +76,8 @@
             </div><button class="submit step-next" id="to-payment" type="button" disabled>التالي: الدفع</button></section>
             <section class="order-pane" data-pane="2"><div class="checkout-amount"><span>المبلغ المطلوب</span><b id="checkout-amount"></b></div><h4>اختار طريقة الدفع</h4><div class="payment-options" id="payment-options" role="radiogroup" aria-label="وسيلة الدفع"></div><div class="payment-detail" id="payment-detail"></div>
               <label class="paid-check"><input type="checkbox" id="paid-check"><span>أؤكد إني أرسلت التحويل</span></label><p class="checkout-note">التأكيد يسجل طلبك فقط. حالة الدفع تظل قيد المراجعة حتى يتأكد المالك من وصول المبلغ.</p>
-              <div class="checkout-actions"><button class="ghost" id="back-to-info" type="button">رجوع للبيانات</button><button class="submit" id="create-order" type="button" disabled>تأكيد التحويل وإنشاء الطلب</button></div>
+              <div class="checkout-actions"><button class="ghost" id="back-to-info" type="button">رجوع للبيانات</button><button class="submit" id="create-order" type="button" disabled>إنشاء طلبي</button></div>
+              <p class="checkout-help"><a href="https://wa.me/201215327015" data-support-whatsapp target="_blank" rel="noopener noreferrer">محتاج مساعدة؟ تواصل على واتساب</a></p>
             </section>
             <section class="order-pane" data-pane="3" id="payment-next" aria-live="polite"><div class="order-result" id="order-result"></div><div class="tracking-box"><b>متابعة طلب سابق</b><div class="tracking-form" id="tracking-form"><input id="lookup-id" autocomplete="off" autocapitalize="characters" placeholder="رقم الطلب مثل NF-XXXXXXXXXX" aria-label="رقم الطلب"><button type="button" id="lookup-submit" class="ghost">تحقق من الحالة</button></div><p class="tracking-status" id="lookup-status" role="status"></p></div></section>
             <p class="form-message" id="order-message" role="status"></p>
@@ -91,6 +92,7 @@
 
       <section class="view" id="about">
         <div class="page-head"><h2>عن <span style="color:var(--green)">نَفْـس : 404 ؟</span></h2><p>مساحة للتواصل ومتابعة كل جديد عن التجربة.</p></div>
+        <h3 class="social-heading">تابع نَفْس : 404</h3>
         <div class="contacts">
           <a class="contact-link" href="mailto:nafs404.com@gmail.com"><span class="contact-icon" aria-hidden="true"><img class="social-icon" src="assets/social/email.png" alt="" width="48" height="48" decoding="async"></span><div><small>البريد الإلكتروني</small><span>nafs404.com@gmail.com</span></div></a>
           <a class="contact-link" href="https://www.facebook.com/share/1J4gn52bg1/" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true"><img class="social-icon" src="assets/social/facebook.png" alt="" width="48" height="48" decoding="async"></span><div><small>فيسبوك</small><span style="direction:rtl">نَفْـس : 404</span></div></a>
@@ -100,7 +102,14 @@
       </section>
 
     </main>
-    <footer><span>نَفْـس : 404</span></footer>
+    <footer>
+      <section class="support-panel" aria-labelledby="support-title">
+        <h2 id="support-title">محتاج مساعدة؟</h2>
+        <p>تواصل معانا على واتساب للمساعدة في الدفع أو متابعة طلبك.</p>
+        <a class="cta support-whatsapp" href="https://wa.me/201215327015" data-support-whatsapp target="_blank" rel="noopener noreferrer"><img src="assets/social/whatsapp.png" alt="" width="32" height="32">تواصل على واتساب</a>
+      </section>
+      <span>نَفْـس : 404</span>
+    </footer>
   </div>
 
   <script src="supabase-config.js"></script>

@@ -7,6 +7,11 @@
   const paidCheck = byId('paid-check');
   const createButton = byId('create-order');
   const config = window.NAFS_STORE_CONFIG || { payments: [] };
+  if (/^\d{10,15}$/.test(config.whatsapp || '')) {
+    document.querySelectorAll('[data-support-whatsapp]').forEach(link => {
+      link.href = `https://wa.me/${config.whatsapp}`;
+    });
+  }
   const methods = config.payments || [];
   let selectedPayment = methods[0]?.id || '';
   let requestId = '';
@@ -58,6 +63,7 @@
           ? `<span class="payment-logo-wrap ${escapeHtml(item.id)}" aria-hidden="true"><img src="${logos[item.id]}" alt=""></span>`
           : `<span class="payment-glyph" aria-hidden="true">${glyphs[item.id] || '↗'}</span>`}
         <span>${escapeHtml(item.name)}</span>
+        ${item.id === 'instapay' ? '<small class="payment-tag">رابط التحويل</small>' : ''}
       </button>`).join('');
     const current = method();
     paidCheck.checked = false;
@@ -75,10 +81,10 @@
       return;
     }
     paymentDetail.innerHTML = `
-      <span class="transfer-caption">حوّل إلى · ${escapeHtml(current.name)}</span>
+      <span class="transfer-caption">${current.id === 'instapay' ? 'معرّف رابط إنستا باي' : 'حوّل إلى · ' + escapeHtml(current.name)}</span>
       <div class="account-row"><b>${escapeHtml(current.account)}</b><button class="copy-account" type="button" data-copy-account="${escapeHtml(current.account)}">نسخ البيانات</button></div>
-      ${current.link ? `<a class="instapay-link" href="${escapeHtml(current.link)}" target="_blank" rel="noopener">افتح رابط التحويل على ${escapeHtml(current.name)} ↗</a>` : ''}
-      <ol class="payment-instructions"><li>حوّل المبلغ الموضح إلى الحساب أعلاه.</li><li>احتفظ بصورة إيصال التحويل لإرسالها بعد تسجيل الطلب.</li></ol>`;
+      ${current.link ? `<a class="instapay-link" href="${escapeHtml(current.link)}" target="_blank" rel="noopener noreferrer">افتح ${escapeHtml(current.name)} للتحويل ↗</a>` : ''}
+      <ol class="payment-instructions"><li>${current.link ? 'افتح رابط التحويل وأدخل المبلغ الموضح.' : 'افتح محفظتك واختر تحويل أموال.'}</li><li>${current.link ? 'راجع بيانات المستلم وأكد التحويل في التطبيق.' : 'اكتب الرقم والمبلغ وأكد التحويل.'}</li><li>احتفظ بصورة الإيصال لإرسالها على واتساب بعد إنشاء الطلب.</li></ol>`;
   }
 
   function validateDetails(showErrors = true) {
@@ -147,18 +153,37 @@
     checkout.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   }
 
+  function receiptLink(order) {
+    const title = order.type === 'app' ? 'النسخة الإلكترونية' : 'النسخة الورقية';
+    const text = `إيصال تحويل\nرقم الطلب: ${order.id}\nالنوع: ${title}\n(يرجى إرفاق صورة إيصال التحويل)`;
+    if (/^\d{10,15}$/.test(config.whatsapp || '')) return `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(text)}`;
+    return config.supportEmail ? `mailto:${config.supportEmail}?subject=${encodeURIComponent('إيصال طلب ' + order.id)}&body=${encodeURIComponent(text)}` : '';
+  }
+
   function renderOrder(order, receiptUrl = '') {
     const result = byId('order-result');
+    receiptUrl ||= receiptLink(order);
     const statusText = order.status === 'approved' ? 'تم تأكيد الدفع من الإدارة'
       : order.status === 'rejected' ? 'الطلب مرفوض أو يحتاج تواصلًا' : 'الطلب مسجل وينتظر مراجعة الدفع';
     result.replaceChildren();
+    const icon = document.createElement('div'); icon.className = 'order-status-icon'; icon.setAttribute('aria-hidden','true');
+    icon.innerHTML = order.status === 'approved'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
     const heading = document.createElement('h3');
-    heading.textContent = order.status === 'approved' ? 'تم تأكيد طلبك' : order.status === 'rejected' ? 'حالة الطلب تحتاج متابعة' : 'وصلنا طلبك';
+    heading.textContent = order.status === 'approved' ? 'تم تأكيد طلبك' : order.status === 'rejected' ? 'حالة الطلب تحتاج متابعة' : 'طلبك وصلنا — في انتظار تأكيد الدفع';
     const ref = document.createElement('span'); ref.className = 'order-id'; ref.textContent = order.id;
+    const refRow = document.createElement('div'); refRow.className = 'order-ref-row';
+    const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'copy-account'; copy.textContent = 'نسخ رقم الطلب';
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(order.id); copy.textContent = 'اتنسخ ✓'; }
+      catch { copy.textContent = order.id; }
+    });
+    refRow.append(ref, copy);
     const status = document.createElement('p');
     const badge = document.createElement('span'); badge.className = 'status-pill'; badge.textContent = statusText; status.append(badge);
     const summary = document.createElement('p'); summary.textContent = order.type === 'app' ? 'نسخة إلكترونية · 99 جنيه مصري' : 'نسخة ورقية · 250 جنيه مصري';
-    result.append(heading, ref, status, summary);
+    result.append(icon, heading, status, refRow, summary);
     if (order.status === 'approved' && order.type === 'app' && order.code) {
       const label = document.createElement('p'); label.textContent = 'كود تفعيل التطبيق:';
       const code = document.createElement('code'); code.className = 'activation-code'; code.textContent = order.code;
@@ -167,13 +192,13 @@
       const note = document.createElement('p');
       note.textContent = order.status === 'approved' ? 'هنتواصل معاك لتجهيز وشحن الكتاب.'
         : order.status === 'rejected' ? 'لو فيه مشكلة في تأكيد التحويل، ابعت رقم الطلب للدعم.'
-        : 'تأكيدك يسجل طلب المراجعة فقط؛ حالة الدفع تتغير بعد مراجعة المالك للتحويل.';
+        : 'ابعت صورة إيصال التحويل برقم الطلب. هنراجع الدفع، وكود التفعيل هيظهر هنا بعد الموافقة لو طلبك إلكتروني.';
       result.append(note);
     }
     if (receiptUrl) {
-      const receipt = document.createElement('a'); receipt.className = 'cta'; receipt.href = receiptUrl;
+      const receipt = document.createElement('a'); receipt.className = 'cta receipt-link'; receipt.href = receiptUrl;
       receipt.target = '_blank'; receipt.rel = 'noopener';
-      receipt.textContent = config.whatsapp ? 'إرسال الإيصال على واتساب' : 'إرسال الإيصال بالبريد'; result.append(receipt);
+      receipt.textContent = config.whatsapp ? 'ابعت إيصال التحويل على واتساب' : 'إرسال الإيصال بالبريد'; result.append(receipt);
     }
     if (config.supportEmail) {
       const paragraph = document.createElement('p'), link = document.createElement('a');
@@ -234,10 +259,7 @@
       const response = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify(data) });
       const body = await response.json();
       if (!response.ok) throw new Error('تعذّر تسجيل الطلب. راجع البيانات وحاول مرة أخرى.');
-      const title = data.type === 'book' ? 'النسخة الورقية' : 'النسخة الإلكترونية';
-      const text = `إيصال تحويل ✅\nرقم الطلب: ${body.id}\nالنوع: ${title}\nطريقة الدفع: ${method().name}\nالمبلغ: ${data.amount} جنيه\nالاسم: ${data.name}\n(صورة الإيصال مرفقة 👇)`;
-      const receiptUrl = config.whatsapp ? `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(text)}`
-        : config.supportEmail ? `mailto:${config.supportEmail}?subject=${encodeURIComponent('إيصال طلب ' + body.id)}&body=${encodeURIComponent(text)}` : '';
+      const receiptUrl = receiptLink({ id:body.id, type:data.type });
       rememberOrder(body.id);
       goToStep(3); message.textContent = '';
       renderOrder({ id:body.id, type:data.type, status:body.status || 'pending' }, receiptUrl);
@@ -247,7 +269,7 @@
       message.textContent = error.message || 'تعذّر الاتصال بالخادم. حاول مرة أخرى.';
       createButton.disabled = !paidCheck.checked;
     } finally {
-      submitting = false; createButton.textContent = 'تأكيد التحويل وإنشاء الطلب';
+      submitting = false; createButton.textContent = 'إنشاء طلبي';
     }
   }
 
