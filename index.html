@@ -60,6 +60,9 @@
     @media(max-width:850px){.nav{width:calc(100% - 28px);align-items:flex-start;padding:13px 0}.brand{font-size:21px}nav{gap:0}.nav-link{padding:5px 7px;font-size:13px}main,footer{width:calc(100% - 28px)}.hero,.award-hero,.library,.community-layout{grid-template-columns:1fr}.hero{text-align:center;gap:5px}.hero-actions{justify-content:center}.book-stage{min-height:320px;grid-row:1}.book-stage img{max-height:360px}.book-fallback{width:170px}.feature-grid,.paths{grid-template-columns:1fr 1fr}.award-hero{text-align:center}.award-tagline{text-align:center}.award-art{min-height:260px}.application{margin-top:46px}.library{padding:20px;gap:18px}.library .cover{max-height:360px}.product-copy h3{font-size:33px}.community-layout{gap:20px}}
     @media(max-width:720px){.team-showcase{grid-template-columns:1fr;max-width:580px;gap:34px}.team-member:nth-child(1){order:2}.team-member:nth-child(2){order:1}.team-contact-row{margin-top:16px}}
     @media(max-width:520px){.intro-orbit{left:-55px}.intro-content{padding:15px 4px}.hero h1{font-size:47px}.feature-grid,.paths{grid-template-columns:1fr}.feature{padding:22px}.form-card,.application,.login-card{padding:24px 18px}.contact-link{width:100%;min-width:0}.section-title h2{font-size:32px}.team-showcase{margin-top:44px;gap:30px}.team-card{border-radius:22px}.team-phone{font-size:18px;padding:8px 14px}.team-phone::before{width:36px;height:36px;font-size:20px}}
+    .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1040px;margin:auto}.shop-card{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:20px;padding:24px;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:0 20px 50px #0003}.shop-cover{min-height:250px;display:grid;place-items:center}.shop-cover img{max-height:310px;max-width:100%;object-fit:contain;filter:drop-shadow(-14px 18px 14px #0008)}.shop-kicker{color:var(--green);font-size:13px}.shop-copy h3{margin:5px 0 8px;font-size:30px}.shop-copy p{color:var(--soft);font-size:15px;line-height:1.9;margin:0}.price{margin:15px 0!important;color:var(--green);font-size:29px;font-weight:700}.price small{font-size:13px;color:var(--soft);font-weight:400}.shop-action{min-width:0;margin:5px 5px 5px 0}.app-card{grid-template-columns:.65fr 1.35fr}.app-icon{width:150px;height:190px;margin:auto;border:1px solid rgba(104,228,190,.55);border-radius:28px;background:radial-gradient(circle at 50% 40%,#174538,#07110f 72%);box-shadow:0 20px 44px #0009;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--green);font-size:34px;font-weight:900}.app-icon span{font-size:18px;color:var(--soft)}.checkout-card{max-width:900px;margin:36px auto 0;padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}.checkout-card[hidden],.payment-next[hidden],.checkout-card [hidden]{display:none!important}.checkout-head{display:flex;align-items:center;justify-content:space-between}.checkout-head h3{margin:2px 0;font-size:26px}.close-checkout{border:1px solid var(--line);border-radius:50%;width:40px;height:40px;background:transparent;color:var(--white);font-size:26px}.checkout-fields{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}.checkout-fields .field{margin:8px 0}.pay-title{margin-top:16px;font-weight:700}.payment-options{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}.payment-option{display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:#071512;cursor:pointer}.payment-option:has(input:checked){border-color:var(--green);background:rgba(104,228,190,.1)}.payment-option input{width:auto;margin:0;accent-color:var(--green)}.payment-option img{width:34px;height:34px;object-fit:contain;border-radius:8px}.payment-next{margin-top:20px;padding:20px;border:1px solid rgba(104,228,190,.35);border-radius:18px;background:rgba(104,228,190,.06)}.payment-next h3{margin-top:0}.payment-next p{color:var(--soft);line-height:1.8}.payment-next b{color:var(--green)}.payment-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.payment-next small{color:var(--muted)}
+    @media(max-width:850px){.shop-grid{grid-template-columns:1fr}.shop-card{max-width:680px;width:100%;margin:auto}}
+    @media(max-width:520px){.shop-card{grid-template-columns:.7fr 1.3fr;padding:16px;gap:12px}.shop-cover{min-height:180px}.shop-cover img{max-height:220px}.shop-copy h3{font-size:23px}.shop-copy p{font-size:13px}.app-icon{width:100px;height:140px;font-size:25px}.shop-action{font-size:13px;padding:11px 13px}.checkout-card{padding:20px}.checkout-fields{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -81,9 +84,8 @@
         <a class="brand" href="#home" data-view="home" aria-label="نَفْـس : 404 — الصفحة الرئيسية"><b>نَفْـس</b><span> : 404</span></a>
         <nav aria-label="التنقل الرئيسي">
           <button class="nav-link active" type="button" data-view="home">الرئيسية</button>
-          <button class="nav-link" type="button" data-view="library">المكتبة</button>
+          <button class="nav-link" type="button" data-view="library">شراء الكتاب</button>
           <button class="nav-link" type="button" data-view="community">مجتمع 404</button>
-          <button class="nav-link" type="button" data-view="award">جــائزة M.A.G.T 🏆</button>
           <button class="nav-link" type="button" data-view="about">عن نَفْـس : 404 ؟</button>
         </nav>
       </div>
@@ -98,7 +100,6 @@
             <div class="hero-actions">
               <button class="cta" type="button" data-view="library">اكتشف الكتاب</button>
               <button class="ghost" type="button" data-view="community">انضم إلى مجتمع 404</button>
-              <button class="ghost" type="button" data-view="award">جــائزة M.A.G.T 🏆</button>
             </div>
           </div>
           <div class="book-stage interactive-stage">
@@ -118,39 +119,19 @@
       </section>
 
       <section class="view" id="library">
-        <div class="page-head"><h2>نسختك من <span style="color:var(--green)">نَفْـس : 404</span></h2><p>كتاب يأخذك من شاشة الانتظار إلى قرار إعادة التشغيل.</p></div>
-        <div class="library">
-          <div class="library-cover"><div class="book-fallback" style="position:relative;margin:auto" aria-hidden="true"><small>أكثر من مجرد كتاب</small><b>نَفْـس</b><span>: 404</span></div><img class="cover" src="assets/book-cover.png" alt="غلاف كتاب نَفْـس : 404" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'"></div>
-          <div class="product-copy"><h3>نَفْـس : 404</h3><p>رحلة بصرية ونفسية لفك الشفرة وراء الضوضاء، ومواجهة «العطل الأكبر» في حياتك بلغة تقترب منك.</p><div class="price">250 ج.م</div><a class="cta" href="#" onclick="return false;">احصل على نسختك الآن</a></div>
+        <div class="page-head"><h2>اختار نسختك من <span style="color:var(--green)">نَفْـس : 404</span></h2><p>نسخة ورقية لحد باب البيت، أو التطبيق على موبايلك.</p></div>
+        <div class="shop-grid">
+          <article class="shop-card physical-card"><div class="shop-cover"><img src="assets/book-cover.png" alt="غلاف كتاب نَفْـس : 404"></div><div class="shop-copy"><span class="shop-kicker">النسخة المطبوعة</span><h3>الكتاب الورقي</h3><p>نسخة ملموسة تصلك لعنوانك. اكتب بيانات التوصيل واختار وسيلة الدفع.</p><div class="price">250 <small>جنيه مصري</small></div><button class="cta shop-action" type="button" data-buy="book">اطلب الكتاب الورقي</button></div></article>
+          <article class="shop-card app-card"><div class="app-icon">نَفْـس<span>404</span></div><div class="shop-copy"><span class="shop-kicker">تطبيق أندرويد</span><h3>الكتاب كتطبيق</h3><p>حمّل التطبيق، انسخ كود الجهاز من شاشة التفعيل، ثم اطلب كود التفعيل بعد التحويل.</p><div class="price">99 <small>جنيه مصري</small></div><a class="ghost shop-action" href="assets/downloads/NAFS404-v1.4.apk" download>تحميل APK</a><button class="cta shop-action" type="button" data-buy="app">شراء وتفعيل التطبيق</button></div></article>
         </div>
-      </section>
-
-      <section class="view" id="award">
-        <div class="award-hero">
-          <div><h1>بـــوابـة جـائـزة M.A.G.T<br><span style="color:var(--green)">لـلـسـيــادة الـنـفـسـيـة</span></h1><p class="award-tagline">Restart Your System .. Recover Your Original Version</p><p>مساحة تقدّر الأفكار التي تحوّل الوعي إلى أثر حقيقي، وتمنحك مسارًا لتقديم مشروعك وتجربتك.</p><a class="cta" href="#award-paths">استكشف المسارات</a></div>
-          <div class="award-art interactive-stage"><div class="trophy-placeholder" aria-label="مكان صورة الجائزة">🏆</div><img class="tilt-art" src="assets/magt-award.png" alt="جائزة M.A.G.T" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'"></div>
-        </div>
-        <div class="path-area" id="award-paths">
-          <div class="section-title"><h2>خارطة المسارات الستة</h2><p>اختر المسار الذي يعبّر عن فكرتك وأثرك.</p></div>
-          <div class="paths">
-            <article class="path"><span class="path-number">01 | M.A.G.T Academic</span><h3>العلماء<small>الفئة: الباحثين والدكاترة</small></h3><p>تقديم بحث علمي تطبيقي يضع حلولاً برمجية ونفسية لقضايا المجتمع.</p></article>
-            <article class="path"><span class="path-number">02 | M.A.G.T Startups</span><h3>المبتكرين<small>الفئة: رواد الأعمال والمبرمجين</small></h3><p>تقديم فكرة أو Mockup لتطبيق يحسن الحالة النفسية.</p></article>
-            <article class="path"><span class="path-number">03 | M.A.G.T Junior</span><h3>جونيور<small>الفئة: طلاب المدارس والجامعات</small></h3><p>إطلاق مبادرة أو فيديو توعوي.</p></article>
-            <article class="path"><span class="path-number">04 | M.A.G.T Sport</span><h3>الأبطال<small>الفئة: اللاعبين والمدربين والأندية</small></h3><p>تصميم روتين نفسي قبل المنافسات.</p></article>
-            <article class="path"><span class="path-number">05 | M.A.G.T Art</span><h3>المبدعين<small>الفئة: الرسامين والمصورين وصناع الأفلام</small></h3><p>تجسيد أحد أكواد الكتاب في عمل فني.</p></article>
-            <article class="path"><span class="path-number">06 | M.A.G.T Experience</span><h3>الحكاية<small>الفئة: جميع القراء</small></h3><p>توثيق قصة استرداد السيادة النفسية.</p></article>
-          </div>
-        </div>
-        <form class="application" id="award-form">
-          <h3>التقديم في المسابقة</h3><p>أدخل الرقم التسلسلي لنسختك ثم أرسل بياناتك وملف مشاركتك، وسنتواصل معك عند مراجعتها.</p>
-          <div class="serial-tip"><strong>الرقم التسلسلي موجود على ظهر الكتاب في النسخة المطبوعة.</strong> يجب أن يتكون من 10 أرقام، ويمكن استخدامه مرة واحدة للتقديم في الجائزة.</div>
-          <label class="field">الرقم التسلسلي<input name="serial" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 أرقام"></label>
-          <label class="field">الاسم<input name="name" required placeholder="اكتب اسمك الكامل"></label>
-          <label class="field">رقم الهاتف أو البريد الإلكتروني<input name="contact" required placeholder="وسيلة للتواصل"></label>
-          <label class="field">ملف المشاركة<input name="entry" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><span class="hint">صورة أو PDF فقط، بحد أقصى 10 ميجابايت.</span></label>
-          <label class="field">وصف المشاركة <span id="count">0/50</span><textarea name="description" id="description" maxlength="50" rows="3" required placeholder="وصف مختصر لا يتجاوز 50 حرفًا"></textarea></label>
-          <button class="submit" type="submit">إرسال الطلب</button><p class="form-message" id="award-message" aria-live="polite"></p>
-        </form>
+        <section class="checkout-card" id="checkout" hidden aria-live="polite"><div class="checkout-head"><div><span class="shop-kicker">إتمام الطلب</span><h3 id="checkout-title">بيانات الطلب</h3></div><button class="close-checkout" type="button" aria-label="إغلاق">×</button></div>
+          <form id="order-form"><input type="hidden" name="type" id="order-type"><div class="checkout-fields">
+            <label class="field">الاسم بالكامل<input name="name" autocomplete="name" required></label><label class="field">رقم الموبايل<input name="phone" inputmode="tel" autocomplete="tel" required></label>
+            <label class="field book-only">المحافظة<input name="governorate" autocomplete="address-level1"></label><label class="field book-only">العنوان بالتفصيل<input name="address" autocomplete="street-address"></label>
+            <label class="field app-only">كود الجهاز<input name="device" dir="ltr" placeholder="الصقه من تطبيق نَفْس : 404" autocapitalize="characters"></label>
+          </div><div class="pay-title">وسيلة الدفع</div><div class="payment-options" id="payment-options"></div><button class="submit" type="submit">تأكيد البيانات ومتابعة الدفع</button><p class="form-message" id="order-message" role="status"></p></form>
+          <div class="payment-next" id="payment-next" hidden></div>
+        </section>
       </section>
 
       <section class="view" id="community">
@@ -189,10 +170,11 @@
   </div>
 
   <script src="supabase-config.js"></script>
+  <script src="store-config.js"></script>
   <script>
     const intro = document.getElementById('intro');
     const site = document.getElementById('site');
-    const validViews = ['home','library','community','award','about'];
+    const validViews = ['home','library','community','about'];
     const backend = window.SUPABASE_CONFIG;
     document.getElementById('decode').addEventListener('click', () => { intro.classList.add('gone'); site.classList.add('ready'); });
     function showView(id) {
@@ -216,16 +198,14 @@
       });
       stage.addEventListener('pointerleave', () => { art.style.animationPlayState = ''; art.style.transform = ''; });
     });
-    document.getElementById('description').addEventListener('input', event => { document.getElementById('count').textContent = `${event.target.value.length}/50`; });
 
     const messageFor = (error) => ({
       invalid_serial: 'الرقم التسلسلي غير صحيح. تأكد من كتابته كما هو على ظهر الكتاب.',
       already_submitted: 'تم استخدام هذا الرقم من قبل في هذا القسم، ولا يمكن إرسال مشاركة أخرى.',
       invalid_details: 'يرجى مراجعة الاسم ووسيلة التواصل.',
       missing_file: 'يرجى إرفاق جميع الملفات المطلوبة.',
-      unsupported_file: 'نوع الملف غير مسموح. استخدم JPG أو PNG أو WEBP، وPDF للجائزة فقط.',
+      unsupported_file: 'نوع الملف غير مسموح. استخدم JPG أو PNG أو WEBP.',
       file_too_large: 'حجم الملف أكبر من الحد المسموح به.',
-      invalid_award_entry: 'أدخل وصفًا مختصرًا وأرفق صورة أو ملف PDF صالحًا.',
       upload_failed: 'تعذّر رفع الملف. تحقق من اتصالك وحاول مرة أخرى.',
       server_configuration_error: 'إعدادات الحفظ غير مكتملة. تواصل مع إدارة الموقع.',
       server_error: 'حدث خطأ غير متوقع. حاول مرة أخرى بعد قليل.'
@@ -293,12 +273,6 @@
     }));
     function canvasFile() { return new Promise(resolve => canvas.toBlob(blob => resolve(blob ? new File([blob], 'signature.png', { type:'image/png' }) : null), 'image/png')); }
 
-    document.getElementById('award-form').addEventListener('submit', async event => {
-      event.preventDefault(); const form = event.currentTarget, message = document.getElementById('award-message'), button = form.querySelector('button[type="submit"]');
-      message.textContent = 'جارٍ إرسال طلبك...'; button.disabled = true;
-      try { const data = new FormData(form); data.set('action', 'award'); await sendToSupabase(data); form.reset(); document.getElementById('count').textContent = '0/50'; message.textContent = 'تم إرسال طلبك وملف مشاركتك بنجاح. شكرًا لمشاركتك في جائزة M.A.G.T.'; }
-      catch (error) { message.textContent = messageFor(error.message); } finally { button.disabled = false; }
-    });
     document.getElementById('community-form').addEventListener('submit', async event => {
       event.preventDefault(); const form = event.currentTarget, message = document.getElementById('community-message'), button = form.querySelector('button[type="submit"]');
       if (signatureMode === 'draw' && !signatureDrawn) { message.textContent = 'ارسم توقيعك أولًا أو اختر رفع صورة توقيع.'; return; }
@@ -307,6 +281,52 @@
       catch (error) { message.textContent = messageFor(error.message); } finally { button.disabled = false; }
     });
     if (validViews.includes(location.hash.slice(1))) showView(location.hash.slice(1));
+
+    const checkout = document.getElementById('checkout');
+    const orderForm = document.getElementById('order-form');
+    const paymentOptions = document.getElementById('payment-options');
+    const storeConfig = window.NAFS_STORE_CONFIG || { whatsapp:'201508775843', payments:[] };
+    const payMethods = storeConfig.payments || [];
+    let selectedPayment = payMethods[0]?.id || '';
+    paymentOptions.innerHTML = payMethods.map((item, i) => `<label class="payment-option"><input type="radio" name="payment" value="${item.id}" ${i === 0 ? 'checked' : ''}><img src="${item.logo}" alt=""><span>${item.name}</span></label>`).join('');
+    paymentOptions.addEventListener('change', event => { if (event.target.name === 'payment') selectedPayment = event.target.value; });
+    function openCheckout(type) {
+      orderForm.reset(); document.getElementById('payment-next').hidden = true;
+      selectedPayment = payMethods[0]?.id || '';
+      orderForm.querySelectorAll('.book-only').forEach(el => el.hidden = type !== 'book');
+      orderForm.querySelectorAll('.app-only').forEach(el => el.hidden = type !== 'app');
+      orderForm.elements.device.required = type === 'app';
+      orderForm.elements.governorate.required = type === 'book';
+      orderForm.elements.address.required = type === 'book';
+      document.getElementById('order-type').value = type;
+      document.getElementById('checkout-title').textContent = type === 'book' ? 'طلب الكتاب الورقي · 250 جنيه' : 'طلب تفعيل التطبيق · 99 جنيه';
+      document.getElementById('order-message').textContent = '';
+      checkout.hidden = false; checkout.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.querySelectorAll('[data-buy]').forEach(button => button.addEventListener('click', () => openCheckout(button.dataset.buy)));
+    checkout.querySelector('.close-checkout').addEventListener('click', () => checkout.hidden = true);
+    orderForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const message = document.getElementById('order-message'), button = orderForm.querySelector('[type="submit"]');
+      const data = Object.fromEntries(new FormData(orderForm));
+      data.method = selectedPayment; data.amount = data.type === 'book' ? 250 : 99;
+      message.textContent = 'جارٍ إنشاء الطلب...'; button.disabled = true;
+      try {
+        const response = await fetch('/api/orders', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || 'تعذّر تسجيل الطلب');
+        const pay = payMethods.find(item => item.id === data.method);
+        const title = data.type === 'book' ? 'كتاب ورقي' : 'تفعيل التطبيق';
+        const text = `طلب ${title} رقم ${body.id} بقيمة ${data.amount} جنيه. الاسم: ${data.name}، الهاتف: ${data.phone}. هرفق صورة التحويل.`;
+        const next = document.getElementById('payment-next');
+        next.innerHTML = `<h3>اتحوّل عبر ${pay.name}</h3><p>رقم الطلب: <b dir="ltr">${body.id}</b></p><p>التحويل إلى: <b dir="ltr">${pay.account}</b></p><p>أكّد الطلب بإرسال رقم الطلب وصورة التحويل على واتساب.</p><div class="payment-actions">${pay.link ? `<a class="ghost" href="${pay.link}" target="_blank" rel="noopener">افتح ${pay.name}</a>` : ''}<a class="cta" href="https://wa.me/${storeConfig.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">إرسال الطلب وصورة التحويل</a></div><small>احتفظ برقم الطلب لمتابعة التفعيل أو التوصيل.</small><p id="order-tracker">حالة الطلب: في انتظار تأكيد الدفع</p>`;
+        next.hidden = false; message.textContent = 'تم تسجيل طلبك.'; next.scrollIntoView({behavior:'smooth',block:'center'});
+        const tracker = document.getElementById('order-tracker');
+        const poll = async () => { try { const r=await fetch(`/api/orders?id=${encodeURIComponent(body.id)}`,{cache:'no-store'}); if(!r.ok)return; const current=await r.json(); if(current.status==='approved'){tracker.textContent=current.type==='app'?`تم تأكيد الدفع! كود التفعيل: ${current.code}`:'تم تأكيد الدفع! سنتواصل معك لتجهيز الشحن.'; tracker.style.color='var(--green)'; return;} if(current.status==='rejected'){tracker.textContent='الطلب محتاج مراجعة؛ تواصل معنا على واتساب.';return;} setTimeout(poll,5000);}catch{setTimeout(poll,8000);} };
+        setTimeout(poll,5000);
+      } catch (error) { message.textContent = error.message || 'تعذّر الاتصال بالخادم. حاول مرة أخرى.'; }
+      finally { button.disabled = false; }
+    });
   </script>
 </body>
 </html>
